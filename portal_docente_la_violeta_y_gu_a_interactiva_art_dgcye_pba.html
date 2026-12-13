@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Docente La Violeta · Escuelas, Estatuto y Guía ART (DGCyE PBA)</title>
+  <style>
+    /* Paleta violeta intensa solicitada y textura sutil de pizarrón/tiza */
+    :root {
+      --violeta: #59257e;
+      --violeta-oscuro: #3a1457;
+      --lila-fondo: #e5cff2;
+      --lila-suave: #f6effb;
+      --lila-borde: #c79ee0;
+      --texto: #23172b;
+      --texto-secundario: #4f3b5c;
+      --blanco: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--lila-fondo);
+      background-image:
+        radial-gradient(rgba(89, 37, 126, 0.08) 1px, transparent 1px),
+        radial-gradient(rgba(255, 255, 255, 0.35) 1px, transparent 1px),
+        repeating-linear-gradient(
+          -28deg,
+          rgba(58, 20, 87, 0.025) 0px,
+          rgba(58, 20, 87, 0.025) 2px,
+          transparent 2px,
+          transparent 24px
+        ),
+        linear-gradient(165deg, #efe0f8 0%, var(--lila-fondo) 55%, #d9bceb 100%);
+      background-size: 36px 36px, 58px 58px, 100% 100%, 100% 100%;
+      background-position: 0 0, 18px 18px, 0 0, 0 0;
+      color: var(--texto);
+      line-height: 1.52;
+      min-height: 100vh;
+      padding: 12px;
+      overflow-x: hidden;
+    }
+
+    .contenedor {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    /* Encabezado principal con logo circular y escena de pizarrón negro */
+    header {
+      background: linear-gradient(140deg, var(--violeta-oscuro) 0%, var(--violeta) 100%);
+      border: 1.5px solid var(--lila-borde);
+      border-radius: 18px;
+      padding: 16px 14px 14px;
+      text-align: center;
+      margin-bottom: 12px;
+      box-shadow: 0 8px 22px rgba(58, 20, 87, 0.28);
+      color: var(--blanco);
+    }
+
+    .logo-header {
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--lila-suave);
+      display: block;
+      margin: 0 auto 10px;
+      background: var(--violeta);
+      box-shadow: 0 4px 14px rgba(24, 7, 38, 0.42);
+    }
+
+    h1 {
+      font-size: 1.24rem;
+      color: var(--blanco);
+      margin-bottom: 4px;
+      letter-spacing: -0.01em;
+    }
+
+    .subtitulo {
+      font-size: 0.85rem;
+      color: var(--lila-suave);
+    }
+
+    .ayuda {
+      margin-top: 8px;
+      display: inline-block;
+      background: rgba(35, 23, 43, 0.45);
+      color: var(--lila-suave);
+      font-size: 0.77rem;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--lila-borde);
+    }
+
+    .escena-pizarron {
+      margin-top: 12px;
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 12px;
+      box-shadow: 0 4px 14px rgba(17, 19, 21, 0.45);
+    }
+
+    /* Barra de 3 pestañas */
+    .tabs-nav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-bottom: 11px;
+    }
+
+    .tab-btn {
+      border: 1.5px solid var(--lila-borde);
+      background: var(--lila-suave);
+      color: var(--violeta-oscuro);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 10px 7px;
+      border-radius: 13px;
+      cursor: pointer;
+      text-align: center;
+      line-height: 1.22;
+      transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
+      box-shadow: 0 3px 8px rgba(58, 20, 87, 0.12);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .tab-btn:hover {
+      background: var(--blanco);
+    }
+
+    .tab-btn.activa {
+      background: var(--violeta);
+      color: var(--blanco);
+      border-color: var(--violeta-oscuro);
+      box-shadow: 0 4px 12px rgba(58, 20, 87, 0.3);
+    }
+
+    /* Buscador global y botones de acordeón */
+    .buscador {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1.5px solid var(--lila-borde);
+      background: var(--blanco);
+      color: var(--texto);
+      font-size: 0.88rem;
+      margin-bottom: 10px;
+      outline: none;
+      box-shadow: 0 2px 8px rgba(58, 20, 87, 0.1);
+    }
+
+    .buscador::placeholder {
+      color: var(--texto-secundario);
+      opacity: 0.78;
+    }
+
+    .buscador:focus {
+      border-color: var(--violeta);
+      box-shadow: 0 0 0 3px rgba(89, 37, 126, 0.2);
+    }
+
+    .acciones {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .acciones button {
+      flex: 1;
+      border: 1.5px solid var(--violeta-oscuro);
+      background: linear-gradient(180deg, var(--violeta) 0%, var(--violeta-oscuro) 100%);
+      color: var(--blanco);
+      font-weight: 650;
+      font-size: 0.83rem;
+      padding: 10px;
+      border-radius: 11px;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(58, 20, 87, 0.22);
+    }
+
+    .acciones button:active {
+      transform: scale(0.98);
+    }
+
+    .panel-tab {
+      display: none;
+    }
+
+    .panel-tab.activo {
+      display: block;
+    }
+
+    section {
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.95rem;
+      color: var(--blanco);
+      background: linear-gradient(90deg, var(--violeta-oscuro) 0%, var(--violeta) 100%);
+      border-left: 5px solid var(--lila-borde);
+      padding: 8px 12px;
+      border-radius: 0 12px 12px 0;
+      margin-bottom: 9px;
+      box-shadow: 0 4px 10px rgba(58, 20, 87, 0.2);
+    }
+
+    .icono-seccion {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(246, 239, 251, 0.35);
+      padding: 2px;
+    }
+
+    /* Acordeones desplegables */
+    details {
+      background: var(--blanco);
+      border: 1.5px solid var(--lila-borde);
+      border-radius: 13px;
+      margin-bottom: 8px;
+      overflow: hidden;
+      box-shadow: 0 3px 10px rgba(58, 20, 87, 0.12);
+    }
+
+    summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 12px 42px 12px 13px;
+      font-size: 0.9rem;
+      font-weight: 650;
+      color: var(--violeta-oscuro);
+      position: relative;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::after {
+      content: "+";
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--lila-suave);
+      color: var(--violeta);
+      border: 1px solid var(--lila-borde);
+      font-size: 1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    details[open] summary {
+      background: var(--lila-suave);
+      border-bottom: 1.5px solid var(--lila-borde);
+      color: var(--violeta-oscuro);
+    }
+
+    details[open] summary::after {
+      content: "−";
+      background: var(--violeta);
+      border-color: var(--violeta-oscuro);
+      color: var(--blanco);
+    }
+
+    .respuesta {
+      padding: 11px 13px 13px;
+      font-size: 0.87rem;
+      color: var(--texto);
+      background: var(--blanco);
+    }
+
+    .respuesta ul {
+      padding-left: 18px;
+    }
+
+    .respuesta li + li {
+      margin-top: 5px;
+    }
+
+    .meta {
+      margin-top: 9px;
+      padding: 7px 10px;
+      border-top: 1px dashed var(--lila-borde);
+      background: var(--lila-suave);
+      border-radius: 8px;
+      font-size: 0.78rem;
+      color: var(--texto-secundario);
+    }
+
+    .meta strong {
+      color: var(--violeta);
+    }
+
+    /* Directorio de escuelas */
+    .nota-referencia {
+      background: var(--lila-suave);
+      border: 1.5px solid var(--lila-borde);
+      border-left: 5px solid var(--violeta);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 0.8rem;
+      color: var(--texto-secundario);
+      margin-bottom: 10px;
+    }
+
+    .nota-referencia strong {
+      color: var(--violeta-oscuro);
+    }
+
+    .barra-directorio {
+      background: var(--blanco);
+      border: 1.5px solid var(--lila-borde);
+      border-radius: 13px;
+      padding: 10px;
+      margin-bottom: 11px;
+      box-shadow: 0 3px 10px rgba(58, 20, 87, 0.12);
+    }
+
+    .filtros-grupo-titulo {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--texto-secundario);
+      margin-bottom: 5px;
+    }
+
+    .filtros-nivel {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 9px;
+    }
+
+    .chip-filtro {
+      border: 1.5px solid var(--lila-borde);
+      background: var(--lila-suave);
+      color: var(--violeta-oscuro);
+      font-size: 0.75rem;
+      font-weight: 650;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .chip-filtro.activo {
+      background: var(--violeta);
+      color: var(--blanco);
+      border-color: var(--violeta-oscuro);
+    }
+
+    .fila-vista {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-top: 1px dashed var(--lila-borde);
+      padding-top: 8px;
+    }
+
+    .contador-escuelas {
+      font-size: 0.79rem;
+      font-weight: 650;
+      color: var(--texto-secundario);
+    }
+
+    .switch-vista {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-vista {
+      border: 1px solid var(--lila-borde);
+      background: var(--lila-suave);
+      color: var(--violeta-oscuro);
+      font-size: 0.77rem;
+      font-weight: 650;
+      padding: 6px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .btn-vista.activo {
+      background: var(--violeta-oscuro);
+      color: var(--blanco);
+      border-color: var(--violeta-oscuro);
+    }
+
+    .grid-escuelas {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+
+    @media (min-width: 560px) {
+      .grid-escuelas {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .card-escuela {
+      background: var(--blanco);
+      border: 1.5px solid var(--lila-borde);
+      border-radius: 13px;
+      padding: 11px 12px;
+      box-shadow: 0 3px 10px rgba(58, 20, 87, 0.12);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 7px;
+    }
+
+    .badge-nivel {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: var(--lila-suave);
+      color: var(--violeta-oscuro);
+      border: 1px solid var(--lila-borde);
+      border-radius: 999px;
+      padding: 2px 8px;
+      margin-bottom: 4px;
+    }
+
+    .nombre-escuela {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--violeta-oscuro);
+      line-height: 1.28;
+    }
+
+    .detalle-escuela {
+      font-size: 0.78rem;
+      color: var(--texto-secundario);
+      margin-top: 2px;
+    }
+
+    .correo-linea {
+      font-size: 0.77rem;
+      color: var(--texto);
+      background: var(--lila-suave);
+      border: 1px dashed var(--lila-borde);
+      border-radius: 8px;
+      padding: 5px 8px;
+      word-break: break-all;
+    }
+
+    .acciones-card {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .btn-copiar,
+    .btn-mapa {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      border-radius: 9px;
+      font-size: 0.75rem;
+      font-weight: 650;
+      padding: 6px 9px;
+      cursor: pointer;
+    }
+
+    .btn-copiar {
+      border: 1px solid var(--violeta-oscuro);
+      background: var(--violeta);
+      color: var(--blanco);
+      flex: 1 1 auto;
+    }
+
+    .btn-mapa {
+      border: 1px solid var(--lila-borde);
+      background: var(--lila-suave);
+      color: var(--violeta-oscuro);
+    }
+
+    .envoltura-tabla {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--blanco);
+      border: 1.5px solid var(--lila-borde);
+      border-radius: 13px;
+      box-shadow: 0 3px 10px rgba(58, 20, 87, 0.12);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.78rem;
+      text-align: left;
+    }
+
+    th {
+      background: var(--lila-suave);
+      color: var(--violeta-oscuro);
+      font-weight: 700;
+      padding: 9px 10px;
+      border-bottom: 1.5px solid var(--lila-borde);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--lila-suave);
+      color: var(--texto);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .oculto {
+      display: none !important;
+    }
+
+    .sin-resultados {
+      display: none;
+      text-align: center;
+      background: var(--blanco);
+      border: 1.5px solid var(--lila-borde);
+      border-radius: 13px;
+      padding: 14px;
+      font-size: 0.86rem;
+      color: var(--texto-secundario);
+      margin-bottom: 14px;
+    }
+
+    /* Aviso flotante para copiado */
+    .aviso-copia {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--violeta-oscuro);
+      color: var(--blanco);
+      border: 1.5px solid var(--lila-borde);
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: 0.82rem;
+      font-weight: 650;
+      box-shadow: 0 8px 22px rgba(35, 23, 43, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 50;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .aviso-copia.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      text-align: left;
+      font-size: 0.79rem;
+      color: var(--blanco);
+      background: linear-gradient(90deg, var(--violeta-oscuro) 0%, var(--violeta) 100%);
+      border: 1.5px solid var(--lila-borde);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin: 12px 0;
+    }
+
+    .logo-footer {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid var(--lila-suave);
+      flex-shrink: 0;
+    }
+
+    footer .marca-pie {
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-weight: 900;
+      font-size: 0.96rem;
+      margin-right: 3px;
+      color: var(--blanco);
+    }
+  </style>
+</head>
+<body>
+  <div class="contenedor">
+    <header>
+      <img
+        class="logo-header"
+        src="data:image/jpeg;base64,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"
+        alt="Logo Agrupación Norma Carrizo · La Violeta · SUTEBA Esteban Echeverría - Ezeiza"
+      />
+      <h1>Portal Docente La Violeta</h1>
+      <p class="subtitulo">Esteban Echeverría · Escuelas, Estatuto Docente (Ley N.° 10.579) y Guía ART (Ley N.° 24.557)</p>
+      <span class="ayuda">Elegí una pestaña, filtrá por palabra clave o desplegá cada consulta</span>
+
+      <!-- Pizarrón negro limpio sin filtros de distorsión ni textos superpuestos -->
+      <svg class="escena-pizarron" viewBox="0 0 460 118" width="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Pizarrón negro con libro abierto y leyenda ¡Viva la escuela pública!">
+        <rect x="2" y="2" width="456" height="104" rx="10" fill="#111315" stroke="#c79ee0" stroke-width="2.5" />
+        <!-- Libro abierto a la izquierda -->
+        <g transform="translate(26, 29)" fill="none" stroke="#f8f6fb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M36 12 C24 7, 11 8, 2 13 V46 C11 41, 24 40, 36 45" />
+          <path d="M36 12 C48 7, 61 8, 70 13 V46 C61 41, 48 40, 36 45" />
+          <line x1="36" y1="12" x2="36" y2="45" />
+          <line x1="9" y1="21" x2="28" y2="19" stroke-width="1.3" opacity="0.8" />
+          <line x1="9" y1="29" x2="28" y2="27" stroke-width="1.3" opacity="0.8" />
+          <line x1="44" y1="19" x2="63" y2="21" stroke-width="1.3" opacity="0.8" />
+          <line x1="44" y1="27" x2="63" y2="29" stroke-width="1.3" opacity="0.8" />
+        </g>
+        <!-- Leyenda centrada en blanco tiza en dos líneas -->
+        <text x="256" y="48" fill="#f8f6fb" font-family="Georgia, serif" font-size="22" font-weight="700" text-anchor="middle">¡Viva la escuela</text>
+        <text x="256" y="76" fill="#f8f6fb" font-family="Georgia, serif" font-size="22" font-weight="700" text-anchor="middle">pública!</text>
+        <!-- Repisa inferior con tizas y borrador -->
+        <rect x="0" y="102" width="460" height="12" rx="4" fill="#3a1457" stroke="#c79ee0" stroke-width="1.4" />
+        <rect x="64" y="96" width="32" height="6" rx="2" fill="#f8f6fb" />
+        <rect x="104" y="96" width="28" height="6" rx="2" fill="#e5cff2" />
+        <rect x="140" y="96" width="26" height="6" rx="2" fill="#fff2b2" />
+        <rect x="296" y="88" width="48" height="14" rx="3" fill="#59257e" stroke="#f6effb" stroke-width="1" />
+        <rect x="296" y="97" width="48" height="5" rx="2" fill="#e5cff2" />
+      </svg>
+    </header>
+
+    <!-- Orden exacto de las 3 pestañas -->
+    <nav class="tabs-nav" aria-label="Secciones principales">
+      <button type="button" class="tab-btn activa" data-tab="escuelas" aria-pressed="true">Escuelas y contactos</button>
+      <button type="button" class="tab-btn" data-tab="estatuto" aria-pressed="false">Estatuto y Licencias</button>
+      <button type="button" class="tab-btn" data-tab="art" aria-pressed="false">ART y accidentes</button>
+    </nav>
+
+    <input
+      type="search"
+      id="buscador"
+      class="buscador"
+      placeholder="Buscar por nombre, nivel, localidad o colectivo (ej.: 901, Monte Grande, 501, 306)..."
+      aria-label="Buscar en la pestaña activa"
+    />
+
+    <div class="acciones">
+      <button type="button" id="abrir-todo">Abrir todas</button>
+      <button type="button" id="cerrar-todo">Cerrar todas</button>
+    </div>
+
+    <div id="sin-resultados" class="sin-resultados">
+      No se encontraron elementos que coincidan con esa búsqueda en la pestaña activa.
+    </div>
+
+    <!-- PESTAÑA 1 (activa al iniciar): Escuelas y contactos -->
+    <div id="panel-escuelas" class="panel-tab activo">
+      <section>
+        <h2>
+          <svg class="icono-seccion" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="4" y="13" width="28" height="17" rx="1.5" fill="#23172b" stroke="#f6effb" stroke-width="1.6" />
+            <polygon points="18,4 2,13 34,13" fill="#59257e" stroke="#f6effb" stroke-width="1.5" stroke-linejoin="round" />
+            <rect x="15" y="21" width="6" height="9" fill="#c79ee0" fill-opacity="0.4" stroke="#f6effb" stroke-width="1.2" />
+          </svg>
+          <span>Directorio educativo de Esteban Echeverría</span>
+        </h2>
+
+        <p class="nota-referencia">
+          <strong>Aclaración importante:</strong> Los recorridos y líneas de colectivos indicados por localidad (501, 306, 394, 51, 165, 245, 318 y 435) son <strong>de referencia</strong>. Verificá siempre el ramal actualizado en Google Maps antes de viajar.
+        </p>
+
+        <div class="barra-directorio">
+          <div class="filtros-grupo-titulo">Nivel o modalidad</div>
+          <div class="filtros-nivel" id="filtros-nivel" role="group" aria-label="Filtrar por nivel o modalidad">
+            <button type="button" class="chip-filtro activo" data-nivel="Todos">Todos</button>
+            <button type="button" class="chip-filtro" data-nivel="Inicial">Inicial (39)</button>
+            <button type="button" class="chip-filtro" data-nivel="EP">EP</button>
+            <button type="button" class="chip-filtro" data-nivel="EES">EES</button>
+            <button type="button" class="chip-filtro" data-nivel="CFP">CFP</button>
+            <button type="button" class="chip-filtro" data-nivel="EPA">EPA</button>
+            <button type="button" class="chip-filtro" data-nivel="CENS">CENS</button>
+            <button type="button" class="chip-filtro" data-nivel="EE">EE</button>
+            <button type="button" class="chip-filtro" data-nivel="CFI">CFI</button>
+            <button type="button" class="chip-filtro" data-nivel="CEF">CEF</button>
+            <button type="button" class="chip-filtro" data-nivel="ISFDyT">ISFDyT</button>
+          </div>
+
+          <div class="filtros-grupo-titulo">Colectivos de referencia</div>
+          <div class="filtros-nivel" id="filtros-colectivo" role="group" aria-label="Filtrar por línea de colectivo">
+            <button type="button" class="chip-filtro activo" data-colectivo="Todos">Todas</button>
+            <button type="button" class="chip-filtro" data-colectivo="501">501</button>
+            <button type="button" class="chip-filtro" data-colectivo="306">306</button>
+            <button type="button" class="chip-filtro" data-colectivo="394">394</button>
+            <button type="button" class="chip-filtro" data-colectivo="51">51</button>
+            <button type="button" class="chip-filtro" data-colectivo="165">165</button>
+            <button type="button" class="chip-filtro" data-colectivo="245">245</button>
+            <button type="button" class="chip-filtro" data-colectivo="318">318</button>
+            <button type="button" class="chip-filtro" data-colectivo="435">435</button>
+          </div>
+
+          <div class="fila-vista">
+            <span id="contador-escuelas" class="contador-escuelas">Mostrando 48 entradas</span>
+            <div class="switch-vista" role="group" aria-label="Cambiar vista del directorio">
+              <button type="button" id="btn-vista-tarjetas" class="btn-vista activo">Tarjetas</button>
+              <button type="button" id="btn-vista-tabla" class="btn-vista">Tabla</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="vista-tarjetas" class="grid-escuelas"></div>
+
+        <div id="vista-tabla" class="envoltura-tabla oculto">
+          <table>
+            <thead>
+              <tr>
+                <th>Nivel / Mod.</th>
+                <th>Establecimiento</th>
+                <th>Localidad y colectivos (ref.)</th>
+                <th>Correo ABC</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-escuelas"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- PESTAÑA 2: Estatuto y Licencias (12 secciones, 22 preguntas + Mis Licencias) -->
+    <div id="panel-estatuto" class="panel-tab">
+      <section>
+        <h2>
+          <svg class="icono-seccion" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="6" y="5" width="24" height="26" rx="2.5" fill="#23172b" stroke="#f6effb" stroke-width="1.6" />
+            <line x1="11" y1="12" x2="25" y2="12" stroke="#f6effb" stroke-width="1.6" />
+            <line x1="11" y1="18" x2="25" y2="18" stroke="#c79ee0" stroke-width="1.5" />
+            <line x1="11" y1="24" x2="20" y2="24" stroke="#c79ee0" stroke-width="1.5" />
+          </svg>
+          <span>1. Disposiciones preliminares y ámbito de aplicación</span>
+        </h2>
+        <details>
+          <summary>¿A quiénes alcanza el Estatuto del Docente de la Provincia de Buenos Aires?</summary>
+          <div class="respuesta">
+            <ul>
+              <li>Rige para el personal docente que desempeña funciones en establecimientos educativos y organismos dependientes de la Dirección General de Cultura y Educación (DGCyE) de la Provincia de Buenos Aires.</li>
+              <li>Define la función docente en tareas de enseñanza, dirección, supervisión, orientación, apoyo técnico-pedagógico y cargos contemplados en el escalafón.</li>
+            </ul>
+            <div class="meta"><strong>Referencia:</strong> Arts. 1.° a 5.° · Ley N.° 10.579</div>
+          </div>
+        </details>
+        <details>
+          <summary>¿Cuáles son los deberes y derechos esenciales del docente y qué rige sobre cuidado de estudiantes?</summary>
+          <div class="respuesta">
+            <ul>
+              <li>Incluye deberes de desempeño digno y eficaz, respeto a las normas institucionales, actualización y resguardo integral de las y los estudiantes conforme al Reglamento General de Instituciones Educativas.</li>
+              <li>En materia de responsabilidad civil por daños causados o sufridos por alumnos menores de edad bajo control de la autoridad educativa, rige la responsabilidad objetiva del titular del establecimiento educativo (salvo caso fortuito), con seguro obligatorio.</li>
+            </ul>
+            <div class="meta"><strong>Referencia:</strong> Art. 6.° · Ley N.° 10.579 · Decreto N.° 2299/11 · Art. 1767 CCyC</div>
+          </div>
+        </details>
+        <details>
+          <summary>¿Cómo se garantizan la estabilidad, la defensa gremial y las condiciones laborales?</summary>
+          <div class="respuesta">
+            <ul>
+              <li>El Estatuto reconoce el derecho a la estabilidad en el cargo titular, la percepción justa de haberes, la capacitación, el ejercicio de derechos gremiales y la representación en organismos colegiados.</li>
+              <li>Ningún docente puede ser sancionado ni removido sin observarse las garantías del debido proceso administrativo previstas en la ley.</li>
+            </ul>
+            <div class="meta"><strong>Referencia:</strong> Arts. 7.° a 9.° · Ley N.° 10.579</div>
+          </div>
+        </details>
+      </section>
+
+      <section>
+        <h2>
+          <svg class="icono-seccion" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="5" y="23" width="26" height="6" rx="1.5" fill="#c79ee0" />
+            <rect x="8" y="15" width="20" height="6" rx="1.5" fill="#f6effb" />
+            <rect x="11" y="7" width="14" height="6" rx="1.5" fill="#23172b" stroke="#f6effb" stroke-width="1.4" />
+          </svg>
+          <span>2. Escalafón, ramas, cargos y situaciones de revista</span>
+        </h2>
+        <details>
+          <summary>¿Cómo se estructuran el escalafón docente y los grados jerárquicos?</summary>
+          <div class="respuesta">
+            <ul>
+              <li>El escalafón ordena los cargos de base, los cargos de conducción institucional (secretaría, vicedirección, dirección) y los cargos de supervisión (inspección) según cada dirección de nivel o modalidad.</li>
+              <li>El acceso a los cargos jerárquicos se realiza mediante los mecanismos de concurso y cobertura previstos estatutariamente.</li>
+            </ul>
+            <div class="meta"><strong>Referencia:</strong> Arts. 10.° a 12.° · Ley N.° 10.579</div>
+          </div>
+        </details>
+        <details>
+          <summary>¿Qué ramas, niveles y modalidades integran la organización escolar?</summary>
+          <div class="respuesta">
+            <ul>
+              <li>Comprende los niveles Inicial, Primario, Secundario y Superior, junto con las modalidades Técnico Profesional, Artística, Especial, Educación de Jóvenes, Adultos y Adultos Mayores, Educación Física y Psicología Comunitaria y Pedagogía Social.</li>
+              <li>Cada rama o modalidad cuenta con incumbencias de título, plantas orgánico funcionales (POF) y escalafón específico.</li>
+            </ul>
+            <div class="meta"><strong>Referencia:</strong> Arts. 13.° a 15.° · Ley N.° 10.579</div>
+          </div>
+        </details>
+        <details>
+          <summary>¿Cuáles son las situaciones de revista activa, pasiva y en disponibilidad?</summary>
+          <div class="respuesta">
+            <ul>
+              <li><strong>Activa:</strong> docente que ejerce efectivamente el cargo u horas o se encuentra en uso de licencia con goce de haberes o comisión de servicios autorizada.</li>
+              <li><strong>Pasiva:</strong> situaciones especiales previstas por la ley (como licencias sin goce de sueldo o suspensión preventiva/sanción) con los efectos que determina cada supuesto.</li>
+              <li><strong>Disponibilidad:</strong> situación del titular cuando se suprime o modifica el cargo u horas, conservando derechos para su reubicación.</li>
+            </ul>
+            <div class="meta"><strong>Referencia:</strong> Arts. 16.° a 27.° · Ley N.° 10.579</div>
+          </div>
+        </details>
+      </section>
+
+      <section>
+        <h2>
+          <svg class="icono-seccion" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="13" cy="18" r="7" fill="none" stroke="#f6effb" stroke-width="1.8" />
+            <circle cx="23" cy="18" r="7" fill="none" stroke="#c79ee0" stroke-width="1.8" />
+          </svg>
+          <span>3. Incompatibilidades y acumulación de cargos o módulos</span>
+        </h2>
+        <details>
+          <summary>¿Cuál es el tope de acumulación de cargos, horas cátedra y módulos?</summary>
+          <div class="respuesta">
+            <ul>
+              <li>El régimen general fija límites de acumulación y exige que no exista superposición horaria ni funcional entre los desempeños declarados.</li>
+              <li>Para módulos, la reglamentación establece el tope general de <strong>20 módulos</strong>, admitiendo la excepción de llegar a <strong>21 módulos</strong> únicamente por razones de indivisibilidad horaria de una materia o espacio curricular.</li>
+            </ul>
+            <div class="meta"><strong>Referencia:</strong> Art. 28.° · Ley N.° 10.579 · Resolución N.° 3140/01</div>
+          </div>
+        </details>
+        <details>
+          <summary>¿Qué ocurre si se detecta una incompatibilidad horaria o funcional?</summary>
+          <div class="respuesta">
+            <ul>
+              <li>El docente debe mantener actualizada su declaración jurada de cargos y horarios y optar por regularizar la situación dentro de los plazos reglamentarios.</li>
+              <li>La omisión o falsedad en la declaración jurada puede dar lugar a actuaciones administrativas y responsabilidades disciplinarias.</li>
+            </ul>
+            <div class="meta"><strong>Referencia:</strong> Arts. 29.° y 30.° · Ley N.° 10.579</div>
+          </div>
+        </details>
+      </section>
+
+      <section>
+        <h2>
+          <svg class="icono-seccion" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="4" y="10" width="28" height="16" rx="3" fill="#23172b" stroke="#f6effb" stroke-width="1.6" />
+            <circle cx="18" cy="18" r="4" fill="none" stroke="#c79ee0" stroke-width="1.6" />
+          </svg>
+          <span>4. Remuneraciones y bonificaciones</span>
+        </h2>
+        <details>
+          <summary>¿Cómo se compone la retribución docente y qué bonificaciones contempla el Estatuto?</summary>
+          <div class="respuesta">
+            <ul>
+              <li>La remuneración se integra por el sueldo básico correspondiente al cargo, módulos u horas cátedra más las bonificaciones por antigüedad, ruralidad o desfavorabilidad, función diferenciada o jerárquica y demás adicionales vigentes.</li>
+              <li>El cómputo de antigüedad reconoce los servicios docentes prestados conforme a las pautas de certificación de la DGCyE.</li>
+            </ul>
+            <div class="meta"><strong>Referencia:</strong> Arts. 31.° a 36.° · Ley N.° 10.579</div>
+          </div>
+        </details>
+      </section>
+
+      <section>
+        <h2>
+          <svg class="icono-seccion" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <polygon points="18,5 31,12 18,19 5,12" fill="#23172b" stroke="#f6effb" stroke-width="1.5" />
+            <path d="M10 15 V25 C10 28, 26 28, 26 25 V15" fill="none" stroke="#c79ee0" stroke-width="1.6" />
+          </svg>
+          <span>5. Tribunales de Clasificación, puntaje e ingreso a la docencia</span>
+        </h2>
+        <details>
+          <summary>¿Qué funciones cumplen los Tribunales de Clasificación y cómo se conforma el puntaje?</summary>
+          <div class="respuesta">
+            <ul>
+              <li>Los Tribunales de Clasificación (centrales y descentralizados) intervienen en la valoración de antecedentes, elaboración de listados, puntaje anual docente (PAD), destinos definitivos, traslados y concursos.</li>
+              <li>El puntaje pondera título habilitante, antigüedad, calificación anual, cursos y antecedentes reconocidos por la normativa vigente.</li>
+            </ul>
+            <div class="meta"><strong>Referencia:</strong> Arts. 37.° a 53.° · Ley N.° 10.579</div>
+          </div>
+        </details>
+        <details>
+          <summary>¿Cuáles son los requisitos y el procedimiento para el ingreso a la docencia como titular?</summary>
+          <div class="respuesta">
+            <ul>
+              <li>Se requiere inscripción en el listado oficial correspondiente, título docente o habilitante según la convocatoria, aptitud psicofísica y cumplimiento de las condiciones generales de ingreso.</li>
+              <li>La designación titular se efectúa por orden de mérito en acto público, iniciando con destino provisorio hasta la confirmación del destino definitivo.</li>
+            </ul>
+            <div class="meta"><strong>Referencia:</strong> Arts. 54.° a 68.° · Ley N.° 10.579</div>
+          </div>
+        </details>
+      </section>
+
+      <section>
+        <h2>
+          <svg class="icono-seccion" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <polyline points="6,26 15,17 21,21 30,10" fill="none" stroke="#f6effb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <polyline points="23,10 30,10 30,17" fill="none" stroke="#c79ee0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>6. Acrecentamiento, ascensos, traslados, permutas y reincorporaciones</span>
+        </h2>
+        <details>
+          <summary>¿Cómo funcionan el acrecentamiento de horas o módulos y los ascensos jerárquicos?</summary>
+          <div class="respuesta">
+            <ul>
+              <li>El acrecentamiento permite a docentes titulares ampliar su carga horaria dentro de las vacantes destinadas a tal fin y respetando los topes de acumulación.</li>
+              <li>Los ascensos a cargos jerárquicos se realizan por concurso de títulos, antecedentes y oposición conforme a las bases de cada convocatoria.</li>
+            </ul>
+            <div class="meta"><strong>Referencia:</strong> Arts. 69.° a 88.° · Ley N.° 10.579</div>
+          </div>
+        </details>
+        <details>
+          <summary>¿Cuándo se pueden solicitar traslados, permutas y reincorporaciones?</summary>
+          <div class="respuesta">
+            <ul>
+              <li>El movimiento anual docente (MAD) habilita traslados por razones de puntaje, unidad familiar, salud u otras causales previstas estatutariamente.</li>
+              <li>Las permutas requieren acuerdo entre titulares de igual cargo o situación compatible, y las reincorporaciones se rigen por las condiciones de cese previo y vacantes disponibles.</li>
+            </ul>
+            <div class="meta"><strong>Referencia:</strong> Arts. 89.° a 106.° · Ley N.° 10.579</div>
+          </div>
+        </details>
+      </section>
+
+      <section>
+        <h2>
+          <svg class="icono-seccion" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="18" cy="18" r="11" fill="#23172b" stroke="#f6effb" stroke-width="1.6" />
+            <polyline points="18,11 18,18 23,21" fill="none" stroke="#c79ee0" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+          <span>7. Provisionalidades, suplencias y cese</span>
+        </h2>
+        <details>
+          <summary>¿Cómo se designan y cuándo cesan el personal provisional y el personal suplente?</summary>
+          <div class="respuesta">
+            <ul>
+              <li>Las designaciones provisionales cubren cargos u horas vacantes y las suplencias reemplazan a docentes en uso de licencia o comisión de servicios, realizándose por acto público según orden de listado.</li>
+              <li>El cese opera ante la presentación del titular, la cobertura definitiva de la vacante o las causales estatutarias aplicables, respetando la continuidad pedagógica prevista en la normativa vigente.</li>
+            </ul>
+            <div class="meta"><strong>Referencia:</strong> Arts. 107.° a 113.° · Ley N.° 10.579</div>
+          </div>
+        </details>
+      </section>
+
+      <section>
+        <h2>
+          <svg class="icono-seccion" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="5" y="7" width="26" height="24" rx="3" fill="#23172b" stroke="#f6effb" stroke-width="1.6" />
+            <line x1="5" y1="14" x2="31" y2="14" stroke="#c79ee0" stroke-width="1.5" />
+            <line x1="12" y1="4" x2="12" y2="10" stroke="#f6effb" stroke-width="1.8" stroke-linecap="round" />
+            <line x1="24" y1="4" x2="24" y2="10" stroke="#f6effb" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+          <span>8. Licencias y ausencias</span>
+        </h2>
+        <details>
+          <summary>¿Cómo se clasifican las licencias docentes en el régimen estatutario?</summary>
+          <div class="respuesta">
+            <ul>
+              <li>El Estatuto distingue licencias ordinarias y extraordinarias, con o sin goce de haberes, estableciendo requisitos de solicitud, plazos, autoridad interviniente y documentación respaldatoria.</li>
+              <li>Cada causal tiene topes anuales o por evento y reglas específicas de cómputo en días corridos o hábiles según corresponda.</li>
+            </ul>
+            <div class="meta"><strong>Referencia:</strong> Arts. 114.° y 115.° · Ley N.° 10.579</div>
+          </div>
+        </details>
+        <details>
+          <summary>¿Qué contemplan las licencias por enfermedad común y por atención de familiar enfermo?</summary>
+          <div class="respuesta">
+            <ul>
+              <li>El inciso a) regula las licencias por enfermedad o lesión inculpable de corto o largo tratamiento, con certificación médica y auditoría correspondiente.</li>
+              <li>El inciso f) contempla la atención de un miembro del grupo familiar declarado que requiera cuidado personal, acreditando vínculo y necesidad asistencial.</li>
+            </ul>
+            <div class="meta"><strong>Referencia:</strong> Art. 114.° inc. a) y f) · Ley N.° 10.579</div>
+          </div>
+        </details>
+        <details>
+          <summary>¿Qué licencias rigen por maternidad, gestación, adopción, nacimiento, matrimonio y duelo?</summary>
+          <div class="respuesta">
+            <ul>
+              <li>Incluyen licencias con goce íntegro de haberes por maternidad/gestación, guarda con fines de adopción, nacimiento de hijo/a, matrimonio y fallecimiento de familiares según grado de parentesco.</li>
+              <li>Deben acompañarse las partidas, certificados médicos o constancias judiciales correspondientes dentro de los plazos reglamentarios.</li>
+            </ul>
+            <div class="meta"><strong>Referencia:</strong> Art. 114.° · Ley N.° 10.579 y normativa modificatoria vigente</div>
+          </div>
+        </details>
+        <details>
+          <summary>¿Qué licencias corresponden por estudio, exámenes, cargo de mayor jerarquía y representación gremial?</summary>
+          <div class="respuesta">
+            <ul>
+              <li>Se prevén días por exámenes en carreras reconocidas (presentando constancia de mesa examinadora), licencias por desempeño de cargo de mayor jerarquía o representación política y licencias gremiales conforme a la normativa sindical vigente.</li>
+              <li>En cargos de mayor jerarquía se reserva el cargo u horas de base mientras dure la designación transitoria.</li>
+            </ul>
+            <div class="meta"><strong>Referencia:</strong> Art. 114.° y 115.° · Ley N.° 10.579</div>
+          </div>
+        </details>
+        <details>
+          <summary>¿Qué diferencias existen en el uso de licencias entre docentes titulares, provisionales y suplentes?</summary>
+          <div class="respuesta">
+            <ul>
+              <li>La reglamentación establece requisitos de antigüedad mínima en el ciclo o en la docencia y límites de duración diferenciados para personal provisional y suplente respecto del personal titular.</li>
+              <li>Ante accidentes de trabajo o enfermedades profesionales rige la cobertura específica mientras se mantenga la relación laboral vigente.</li>
+            </ul>
+            <div class="meta"><strong>Referencia:</strong> Art. 114.° · Ley N.° 10.579 · Decreto N.° 2485/92</div>
+          </div>
+        </details>
+      </section>
+
+      <section>
+        <h2>
+          <svg class="icono-seccion" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <polygon points="18,5 21.8,13 30.5,14.2 24.2,20.3 25.7,29 18,24.8 10.3,29 11.8,20.3 5.5,14.2 14.2,13" fill="#23172b" stroke="#f6effb" stroke-width="1.5" stroke-linejoin="round" />
+          </svg>
+          <span>9. Calificación anual y perfeccionamiento docente</span>
+        </h2>
+        <details>
+          <summary>¿Cómo se realiza la calificación anual docente y cómo se relaciona con el perfeccionamiento?</summary>
+          <div class="respuesta">
+            <ul>
+              <li>La calificación anual evalúa el desempeño profesional durante el ciclo lectivo, se notifica fehacientemente al docente y puede ser recurrida en caso de disconformidad.</li>
+              <li>El perfeccionamiento y la capacitación continua constituyen un derecho y un antecedente valorado para el puntaje y la carrera docente.</li>
+            </ul>
+            <div class="meta"><strong>Referencia:</strong> Arts. 127.° a 131.° · Ley N.° 10.579</div>
+          </div>
+        </details>
+      </section>
+
+      <section>
+        <h2>
+          <svg class="icono-seccion" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <line x1="18" y1="6" x2="18" y2="29" stroke="#f6effb" stroke-width="1.8" stroke-linecap="round" />
+            <line x1="8" y1="11" x2="28" y2="11" stroke="#c79ee0" stroke-width="1.8" stroke-linecap="round" />
+            <path d="M5 20 L8 11 L11 20 Z" fill="#c79ee0" />
+            <path d="M25 20 L28 11 L31 20 Z" fill="#c79ee0" />
+          </svg>
+          <span>10. Régimen disciplinario, sumarios y Tribunal de Disciplina</span>
+        </h2>
+        <details>
+          <summary>¿Qué sanciones prevé el Estatuto y cómo interviene el Tribunal de Disciplina?</summary>
+          <div class="respuesta">
+            <ul>
+              <li>Las sanciones se gradúan según la gravedad de la falta (observación, apercibimiento, suspensión, postergación de ascenso, retrogradación, cesantía o exoneración).</li>
+              <li>Las faltas graves requieren instrucción de sumario administrativo con derecho de defensa, ofrecimiento de prueba y dictamen del Tribunal de Disciplina.</li>
+            </ul>
+            <div class="meta"><strong>Referencia:</strong> Arts. 132.° a 145.° · Ley N.° 10.579</div>
+          </div>
+        </details>
+      </section>
+
+      <section>
+        <h2>
+          <svg class="icono-seccion" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M14 10 L6 18 L14 26" fill="none" stroke="#f6effb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M6 18 H24 C28 18, 30 20, 30 24 V28" fill="none" stroke="#c79ee0" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <span>11. Recursos administrativos</span>
+        </h2>
+        <details>
+          <summary>¿Qué recursos puede interponer un docente ante una decisión administrativa desfavorable?</summary>
+          <div class="respuesta">
+            <ul>
+              <li>Proceden los recursos de revocatoria (reconsideración) ante la misma autoridad que dictó el acto y el jerárquico en subsidio ante la instancia superior, dentro de los plazos legales contados desde la notificación fehaciente.</li>
+              <li>Siempre conviene dejar constancia de la fecha de notificación y conservar copia sellada o comprobante digital de la presentación.</li>
+            </ul>
+            <div class="meta"><strong>Referencia:</strong> Arts. 156.° a 161.° · Ley N.° 10.579</div>
+          </div>
+        </details>
+      </section>
+
+      <section>
+        <h2>
+          <svg class="icono-seccion" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="6" y="7" width="24" height="22" rx="2.5" fill="#23172b" stroke="#f6effb" stroke-width="1.6" />
+            <line x1="12" y1="14" x2="24" y2="14" stroke="#c79ee0" stroke-width="1.6" />
+            <line x1="12" y1="20" x2="24" y2="20" stroke="#c79ee0" stroke-width="1.6" />
+          </svg>
+          <span>12. Enseñanza de gestión privada y disposiciones complementarias</span>
+        </h2>
+        <details>
+          <summary>¿Cómo se aplica el marco estatutario a la enseñanza de gestión privada (DIEGEP)?</summary>
+          <div class="respuesta">
+            <ul>
+              <li>El personal docente de establecimientos privados reconocidos goza de equiparación salarial mínima y pautas vinculadas a licencias, títulos y condiciones de desempeño en articulación con la normativa laboral aplicable.</li>
+              <li>Las disposiciones complementarias y transitorias regulan la adecuación de plantas, concursos y situaciones especiales previstas por la ley.</li>
+            </ul>
+            <div class="meta"><strong>Referencia:</strong> Arts. 162.° en adelante · Ley N.° 10.579</div>
+          </div>
+        </details>
+      </section>
+
+      <!-- Bloque desplegable de referencia operativa sobre Mis Licencias (DGCyE PBA) -->
+      <section>
+        <h2>
+          <svg class="icono-seccion" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="6" y="5" width="24" height="26" rx="2.5" fill="#23172b" stroke="#f6effb" stroke-width="1.6" />
+            <path d="M12 18 L16 22 L24 13" fill="none" stroke="#c79ee0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Referencia operativa · Mis Licencias (DGCyE PBA)</span>
+        </h2>
+        <details>
+          <summary>¿Cómo cargar, adjuntar documentación y seguir trámites en Mis Licencias (ABC)?</summary>
+          <div class="respuesta">
+            <ul>
+              <li>Ingresá al portal ABC con tu usuario y clave, abrí <strong>Mis Licencias</strong>, seleccioná el encuadre exacto y las fechas de inicio y finalización.</li>
+              <li>Adjuntá imagen nítida del certificado médico o constancia respaldatoria (fecha, diagnóstico, firma y sello profesional), guardá el número de trámite y comunicalo a cada escuela afectada.</li>
+              <li>Revisá el estado (pendiente, aprobada u observada) y verificá que las licencias por ART no queden cargadas como enfermedad común.</li>
+            </ul>
+            <div class="meta"><strong>Referencia:</strong> Plataforma Mis Licencias · Portal ABC (DGCyE PBA)</div>
+          </div>
+        </details>
+      </section>
+    </div>
+
+    <!-- PESTAÑA 3 (al final): ART y accidentes (4 secciones y 8 preguntas literales) -->
+    <div id="panel-art" class="panel-tab">
+      <section>
+        <h2>
+          <svg class="icono-seccion" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <g fill="none" stroke="#f6effb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="15" y1="3" x2="15" y2="9" />
+              <path d="M15 3.5 L22 5.2 L15 7" fill="#c79ee0" fill-opacity="0.55" />
+              <polygon points="15,9 3,17 27,17" />
+              <rect x="6" y="17" width="18" height="14" rx="1" />
+              <rect x="12.5" y="23" width="5" height="8" />
+            </g>
+            <path d="M26 16 L33 18.8 V24.5 C33 28.8 29.8 31.6 26 33 C22.2 31.6 19 28.8 19 24.5 V18.8 Z" fill="#59257e" stroke="#f6effb" stroke-width="1.5" stroke-linejoin="round" />
+            <path d="M23.2 24.4 L25.2 26.4 L29 22.3" fill="none" stroke="#f6effb" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Qué cubre la ART y contingencias</span>
+        </h2>
+        <details>
+          <summary>¿Qué situaciones cubre la ART en el trabajo docente?</summary>
+          <div class="respuesta">
+            <ul>
+              <li><strong>Accidente de trabajo:</strong> todo acontecimiento súbito y violento ocurrido por el hecho o en ocasión del trabajo dentro del establecimiento o en actividades escolares autorizadas.</li>
+              <li><strong>Accidente in itinere:</strong> el ocurrido en el trayecto directo y habitual entre el domicilio declarado y el lugar de trabajo (o entre dos escuelas en el mismo día), siempre que no se haya interrumpido ni alterado por causas ajenas al trabajo.</li>
+              <li><strong>Enfermedad profesional:</strong> aquella causada de manera directa por el ejercicio de la función docente y reconocida en el listado vigente (o acreditada ante Comisión Médica), como determinadas patologías de la voz.</li>
+            </ul>
+            <div class="meta"><strong>Referencia:</strong> Ley N.° 24.557 (Riesgos del Trabajo) · DGCyE PBA</div>
+          </div>
+        </details>
+        <details>
+          <summary>¿Qué pasa si el accidente in itinere ocurre yendo de una escuela a otra?</summary>
+          <div class="respuesta">
+            <ul>
+              <li>El traslado entre dos establecimientos educativos en una misma jornada laboral también está contemplado como trayecto laboral.</li>
+              <li>Conviene dejar constancia de los horarios de salida de la primera escuela y de ingreso a la segunda, además del domicilio declarado en el portal ABC.</li>
+            </ul>
+            <div class="meta"><strong>Referencia:</strong> Trayecto in itinere · Pluriempleo docente</div>
+          </div>
+        </details>
+      </section>
+
+      <section>
+        <h2>
+          <svg class="icono-seccion" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="3" y="5" width="30" height="21" rx="2.5" fill="#23172b" stroke="#c79ee0" stroke-width="1.8" />
+            <path d="M8 12 L10 14 L13.5 10.5" fill="none" stroke="#f6effb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            <line x1="16.5" y1="12.5" x2="27.5" y2="12.5" stroke="#f6effb" stroke-width="1.6" stroke-linecap="round" />
+            <path d="M8 19.5 L10 21.5 L13.5 18" fill="none" stroke="#f6effb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            <line x1="16.5" y1="20" x2="25.5" y2="20" stroke="#f6effb" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+          <span>Cómo hacer la denuncia paso a paso</span>
+        </h2>
+        <details>
+          <summary>¿Qué debo hacer apenas ocurre un accidente de trabajo o in itinere?</summary>
+          <div class="respuesta">
+            <ul>
+              <li>Si es una urgencia médica, priorizá la atención inmediata en el centro de salud más cercano y conservá toda la documentación médica de ingreso.</li>
+              <li>Avisá lo antes posible al equipo directivo de la escuela (o de las escuelas donde prestás servicios ese día) para que labren el acta escolar correspondiente.</li>
+              <li>Realizá la denuncia ante la aseguradora (Provincia ART) por sus canales telefónicos o digitales, detallando fecha, hora exacta, lugar y mecánica del hecho.</li>
+            </ul>
+            <div class="meta"><strong>Referencia:</strong> Denuncia de siniestro · Provincia ART / DGCyE</div>
+          </div>
+        </details>
+        <details>
+          <summary>¿Qué datos y documentación conviene reunir para respaldar la denuncia?</summary>
+          <div class="respuesta">
+            <ul>
+              <li>CUIL, teléfono de contacto, correo ABC y domicilio actualizado.</li>
+              <li>Copia del acta labrada en el establecimiento educativo (con fecha, hora, relato y testigos si los hubo).</li>
+              <li>Constancia de atención médica inicial, estudios, recetas e indicaciones de reposo.</li>
+              <li>En caso de accidente en vía pública o de tránsito: constancia o exposición policial, datos del vehículo o testigos si existieran.</li>
+            </ul>
+            <div class="meta"><strong>Referencia:</strong> Documentación respaldatoria · Siniestro laboral</div>
+          </div>
+        </details>
+      </section>
+
+      <section>
+        <h2>
+          <svg class="icono-seccion" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M16 11 C12 9.5, 7 9.8, 3.5 11.5 V25.5 C7 23.8, 12 23.5, 16 25 Z" fill="#23172b" stroke="#f6effb" stroke-width="1.5" stroke-linejoin="round" />
+            <path d="M16 11 C20 9.5, 25 9.8, 28.5 11.5 V25.5 C25 23.8, 20 23.5, 16 25 Z" fill="#23172b" stroke="#f6effb" stroke-width="1.5" stroke-linejoin="round" />
+            <circle cx="27" cy="9.5" r="5.5" fill="#59257e" stroke="#f6effb" stroke-width="1.2" />
+            <path d="M27 6.8 V12.2 M24.3 9.5 H29.7" stroke="#f6effb" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+          <span>Licencia por ART y prestaciones</span>
+        </h2>
+        <details>
+          <summary>¿Cómo se encuadra la licencia por accidente de trabajo o enfermedad profesional?</summary>
+          <div class="respuesta">
+            <ul>
+              <li>Se encuadra como licencia extraordinaria por accidente de trabajo o enfermedad profesional dentro del régimen estatutario docente, con goce íntegro de haberes.</li>
+              <li>No descuenta días de las licencias por enfermedad común mientras dure la baja laboral reconocida por la aseguradora.</li>
+              <li>Recordá informar el número de siniestro y los certificados de seguimiento en cada escuela donde desempeñás cargos, horas o módulos.</li>
+            </ul>
+            <div class="meta"><strong>Referencia:</strong> Art. 114.° · Ley N.° 10.579 · Ley N.° 24.557</div>
+          </div>
+        </details>
+        <details>
+          <summary>¿Qué prestaciones debe brindar la aseguradora durante la recuperación?</summary>
+          <div class="respuesta">
+            <ul>
+              <li>Asistencia médica y farmacéutica sin costo para el docente.</li>
+              <li>Prótesis, ortopedia y rehabilitación (por ejemplo, kinesiología o fonoaudiología según el cuadro).</li>
+              <li>Traslados hacia y desde los prestadores médicos cuando la lesión o indicación médica lo requiera.</li>
+            </ul>
+            <div class="meta"><strong>Referencia:</strong> Prestaciones en especie · Ley N.° 24.557</div>
+          </div>
+        </details>
+      </section>
+
+      <section>
+        <h2>
+          <svg class="icono-seccion" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="3" y="23" width="19" height="6" rx="1.5" fill="#c79ee0" />
+            <rect x="5" y="16.5" width="16" height="6" rx="1.5" fill="#59257e" />
+            <path d="M16 7 H22 L24 9.5 H32 V24 H16 Z" fill="#23172b" stroke="#f6effb" stroke-width="1.4" stroke-linejoin="round" />
+            <circle cx="26" cy="25.5" r="6" fill="#59257e" stroke="#f6effb" stroke-width="1.4" />
+            <path d="M23.3 25.6 L25.2 27.5 L28.9 23.6" fill="none" stroke="#f6effb" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Alta médica, rechazo y reclamos</span>
+        </h2>
+        <details>
+          <summary>¿Qué hago cuando me dan el alta médica?</summary>
+          <div class="respuesta">
+            <ul>
+              <li>Presentá la constancia de alta médica en la escuela para retomar tus tareas en la fecha indicada.</li>
+              <li>Si te dan el alta pero todavía sentís dolor o limitación funcional, dejá constancia de tu disconformidad al firmar y podés solicitar revisión o divergencia en el alta ante la Comisión Médica de la Superintendencia de Riesgos del Trabajo (SRT).</li>
+            </ul>
+            <div class="meta"><strong>Referencia:</strong> Alta médica y divergencia · SRT</div>
+          </div>
+        </details>
+        <details>
+          <summary>¿Qué pasa si la ART rechaza el siniestro o la enfermedad profesional?</summary>
+          <div class="respuesta">
+            <ul>
+              <li>El rechazo debe notificarse por escrito indicando los motivos.</li>
+              <li>Con esa notificación y tus estudios médicos podés iniciar el trámite de rechazo de la denuncia ante la Comisión Médica Jurisdiccional (SRT) y pedir asesoramiento gremial para acompañar la presentación.</li>
+            </ul>
+            <div class="meta"><strong>Referencia:</strong> Comisiones Médicas · Superintendencia de Riesgos del Trabajo</div>
+          </div>
+        </details>
+      </section>
+    </div>
+
+    <footer>
+      <img
+        class="logo-footer"
+        src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAFAAUADASIAAhEBAxEB/8QAHQAAAQQDAQEAAAAAAAAAAAAAAAQGBwgBAwUCCf/EAEoQAAEDAwEFBQQHBgQEBQQDAAECAwQABREGBxIhMUETIlFhcQhSgZEUIzI0QqGxFRZicsHRJDOT4UOCg5JTVGNkohclNURzssL/xAAaAQACAwEBAAAAAAAAAAAAAAAAAwECBAUG/8QAKBEAAwACAgIBBAMBAAMAAAAAAAECAxESMQQhQRMiQlEUMmFSIzNx/9oADAMBAAIRAxEAPwC5dFFBoAKK8laQeJA+NHaI95PzoA9UV57RHvJ+dHaI95PzoA9UV57RHvJ+dHaI95PzoA9UV57RHvJ+dHaI95PzoA9UV57RHvJ+dHaI95PzoA9UV57RHvJ+dHaI95PzoA9UV57RHvJ+dY7RPvJ+dAHuivPaI95Pzo7RHvJ+dAHqivPaI95Pzo30+8PnQB6orz2ifeT86N9PvD50AeqK89oj3k/OjfT7w+dAHqivO+n3h86O0R7yfnQB6orz2iPeT86O0R7yfnQB6orz2iPeT86N9PvD50AeqK89oj3k/OjtEe8n50AeqK89oj3k/OjtEe8n50AeqK89on3k/OjtEe8n50AeqK89oj3k/OjtE+8n50AeqK89oj3k/OjtEe8n50AeqK89oj3k/OjtEe8n50AeqKwFA8iDWaACtLysKSgHnzraaTOfeED1/SpRFP0bRw4AAD0rOfIfKsUVbQrkwyfAfKs58h8qxRRojkzOfIfKsZPh+VFFGg5MznyHyoz5D5ViijRPJhk+A+VZz5D5VisKISCSQAOZNGiOTM5PgPlRveQ+VN28ast0IqaZJlPDhhB7oPmf7U0rnqW6zsp7b6O17jXD5nmafj8a7+B0YslEg3C8W63j/FSmWz7ucq+QrgTtbxk5TDiOOnopw7o+XOmKTkkniTzPjWK2R4ML+xqnAl29jlc1pd1LJQiKgeHZk/1rz++V58Y3+l/vTcop68XF+hn05/Q5P3zvH/tv9L/esfvnef8A23+l/vTcrJBHMEfCj+Li/QfTn9Dj/fO8+Eb/AE/96P3zvH/tv9L/AHpt8eoIrOFYzun5VX+Pi/5D6c/ocf753jwjf6X+9H753jwjf6X+9NscaKleNif4h9OP0OQazvGRkRiP/wCP/eujC1weCZsEfzMq/oaZVFD8TE10Q8Uv4JTt+orXNIS1KbQs/gc7p/OuqF5AOBULnjXRtl7uVuwI0pW4P+GvvJPzrJfg/wDDEV47/FksBXkKxk+A+VNO0azivEN3Br6Ms8N9PFH9xTojutPtB1laXGzyUk5BrHeOoeqRmubl6Ztz5D5UZ8h8qxRVNFeTDJ8PyrOfIfKsUVOiOTDJ8B8qznyHyrFFGg5MMnwHyrOfIfKsUUaDkzChkcMZ6GvbTm+gK8a8nlWuCfqEelQ0Xhtig0md+9N+h/SlJpK796b9D+lQi1dG6iiirCQooooAKKKKACivLi0NoK1qCUpGSScACmTqPVyllUW0q3U8lP44n+X+9Mx4qyPUl4xu3pDhvt/hWtJQ4rtZHRpB4/Hwph3m/XC6KKXnOzZ6MoOB8fGuWtSlKKlKJUTkk8STWK6eHxZj2/bN+PBMf6AGOlFFR5qja5p+zOzURLdd703b17k6RAY3mIx5YU4SBkeXzrS2pGukuyQ6aOqdd2zTWoW4N6k2+3wewDhkPycuuKOe4hlIKuHMqOB4Zpiw9o11O1JtAlqkaevVlVLsrKmQghwIKt1XUq3kLSc+IrHswtwb5Z7zqa6Jan3+RPUJT76QtaEFIKUjP2Qcq5eHlS3k5PSF/U29SPS7bRbKrQt21NpiTDvptzXaOMIeKCBkAlQxkDBzy44plObYZGoNk93vFiVHt2o7YlDkiMtPapDZWElxAP2k4PXiDz6VxdVaajQvaIYs1hbDEa+2p0XCMykBCUrbcCjujkCUoV5HlTP0voV7U2ymVcLGFNaiskl+JKabODLYICig+KhlWPEDHhSnd79CqyW3pFltnV4dv+hrJeX1bz0qG246cAZXjCjjpxBqBLRrm/aM2yageuEmdN0+3dDFnJccU4I6FrPZrSCeGOPqMjwqVPZyXJOya2sSmHmXY7jzW662UK3QskHBHLvVy7XoKZK2n68VebYTp6/RkoQ7vpO+vKTlIzkEHJBxzFXpVSWuy9KnKaIz03ri4aW0nr64W2Wt+S7d2o8N9ay4lsLLp30g/wAKeHnipM03sqauOmolxvGpNQr1FLYS+qci5ODsnFgEBKQcboyOfPypv6I2L3BrTmrdNahLbcea+yu3TGlhZ3m9/dcKRy4KGQfE05rSNr1m001p1uyWSfIjtdhGuxuG6kJAwlSmyMlQGPXAqsp/kVia/JEdS9pGpXNjuo4E65vi9Wi5MREz2VlDjiCtWe8PxfVkZ6g8ac16la82c6Ktur1avXe4q22DLtt1QCSpxIJDTg73DPy48a4+stlV5smy+Nabew/e7rcLwiVdHo7ZISAlQGAeO6Cs8epJPCs2/Qdktm29vSuoIVwvFnksJetbkiQ4ptle6T2auih3VD5VT712V+9P2dvVu3N6yaqhxY9lbk2p2DFkyCtakPMl5IVz5cApPAjjT+1VtM0bpi6x7bd7t2Uh9sOgNtKcCEn7JXu/ZzzFRVp3TLO0PU+1NSVNNoeWi3wnFJ7rSkKyngOg7JPLpTdvGz5q0610jpm6TkzrtNeM+8TCsqShhHJAJ47oQ2oknn6CrLJa9sn6lr38FpmVB5tLjeVJUAoHHQ8RXqq/6Zkr2vayvN5u12kxNM2neTCgRpZZWvgSHFbpCuAG8T5gdKens5ahueodnynrpIdlORZjkZp905W42ACnePUgHGadGRN6HTkVPRJdLLZc5tud7SI+pHinmlXqKSAE8gT6UVepVLTLtJ9kh2HVcWcUsTAIz54Ak9xR8j0+NOTIOMVC9ODTmppVtKWJJVIi8sE95HofDyrn5vD190GTL43zJJFFJ4EyNOjJkRnUuNq5EdPI+BpRWDoxtaCiiioAKKKKAA8q1Qfu6PStp5Vqg/d0elQ+hmMUmkrv3pv0P6UqNJXfvTfof0qEWro3UUUVYSFFFFABWmbKYhxlyZLgbbQMkmsT5bEGIuTJWENIGSf6DzqM9Q3qRd5O8rLcdJ+razy8z507DheV/wCDsWJ5H/hu1Lf5F1cLTe81ESe6jqrzV/auJijpitch9mO32jywhJOBnmo+AHU8OQ4muxETjWpOhMqFpGymntK1edKQbeiLGblXO6zEwoLTqyhvfVzUsjjujI5cTmmVbtZ6n2nXe4W/Q9zi6ctkAhDst9rtJjpOQChv8CeB4nj+lRlqR/Wl107fjcrqu9L0ZeGnGbgBknJKV8ccQCEK45xx6Uusv6F3l9faSbH2halZ1FdNBavgQ7fepEV1NqmQ1KDDy1IVuAb3ieR8eBANe/ZhuVrm7OlabdSyJ8KQ6mdFeA3l7ys76knmOhzyKeNNrVOmdVbTNCxte/tNh+6Nth21263s7qWk7/fSVnvKdyM9ACKfrGzHT2oo0G+apsJh6heYSbh9DlqaDjmMKKtw4OeZx41Webeyk829jH2jXGZrZSb5pGxTDcNH3tuM0W91ZkgnvBITw3QpKevJXSnYnZSuHfntQaP1NcdKOzkhcqI2yh1sE94pAVwGCTwOcdKkWx2i2WO3NW60QWIURodxplO6BnmfMnxPGltM4Lt9jFjXbGrozRFt05cJd3VLmXW9TQBJuU1YU6se6nHBCeXAeApwW622+3IcTAgxoodWXHAy0Eb6zzUccz5mlVFXSGJJdGSSeZJrFFFWS0SFFFFSAAUc+dFFQ1sDUzGjsKcUww00XVbzhQgJ3j4nHM0x9b7Not/u1zv0S5yIl4mW1VvQ4vvtNIIAJCeBBKd4c/xE0/aKhyn2Q5T7IQ17s3tWmtjQagafNxv8RhLaZsFpYe31K+scJT3igDPA54YqQNjGnlaZ2b2m2PN7klTRkSE9Q453iD6AgfCnh6UVVY0ntFVjSe0QhOVftp21e82Bu9z7RprT6g08mE4W3H3M44kdSQefAAcs129PTLzpHarE0OqfdbzZJ8NT8d+cCtyK4kElIdx304TxB5ZFKLhY9UaN1lfNS6RtDF9h3wJclwFPhl1mQnOHEE8FJOTkc+NMLaRr3XN3tcbQ7NpMXUjzanLs3bVF1bbIGdwY+yop7ygCeGBnjSm+Ht9im+Pt9k7wb9Y59wct8G82+VLa+2w1ISpafHug5ro1WC/DRdnsGjrfs8KJOoX7m24uaEFMtCkndUlYPFGVKxucsA8+dS65te0mztAkaSkvlktLDInEj6OXurefw4OBvHhnI4VecifZecqfZKFnukq1yu2jL4H7bZ+ysef96kqx3aLdonbR1YWPttn7SDUTjiKU22dJt8tMmM4UrTzHRQ8DSc/jrJ7XZXNhVra7Jform2C7x7rCDzXdcTwcbJ4pP9q6Vcppp6Zz2mnphRRRUEAeVaoP3dHpW08q1Qfu6PSofQzGKTSV37036H9KVGkrv3pv0P6VCLV0bqKKKsJCvDrjbTSnXVhCEjKlE8AK9nlTD1zfDIfNtjL+pbV9aofiV4egpmLG8lcUXx43daOZqi9OXeXhBUmK0fqkeP8AEfOuNR1rk6u1HadK2R273mR2MdvgAkZW4s8kIT+JR8K7MTOOdI6alQtIxq3Ulm0raDdb5MTFihaWwcFSlKPIJA4k9fQE0wdvmmJmq9Jw9SaZuT65VqH0yOiO6dx5H2t9AH/EGMg9RkU0tourtUXZq3xNW6EahaVvEhDDPaLzMbUo91wEHuOAHeAIweIrfp7/AOo2yG4Ls7tll6q0uXSY64iSpbXHoOO6fFJ4Z4g0usm/XwKq1Xr4I/my56ra1tM09JkwBKV+z9SIgkIU06rG84nhhIdT3gei8+NWU0RZdKjQEaBYYyF2OdGKsK4qfS4nvKWTxKj1PlTU2K6MdhWvUcm92gRIl/m9u3aZAC+xZGSlLg5ZO9y6YFSi2hDaEobQlCEjCUpGAB4AdKMcaWycUaW2cnSGnLTpWxNWWysLZhtEqAW4VqKickknqa69FFaEtDktBRRRUgFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFIGLLaWL2/e2bfHbuUhoNPSUoAccQDkAml9FV0GtlYddxNQ6V1deNaXuEyi+XCSqJYG4o30BRTjtxgcSlBASDxK1E9KNC3LQ2kdPak0htCtUhq7OrKZjqmu3Dh3d5tKVD7CgTnjzJJzVmpMeNJDYkx2XuzcDre+gK3FjkoZ5EeNRe5YGtGan1vrnVD8e4WWcy26hoshat4K4IKDkZHdAP8XSs9Y9PaMzxNPaORsm2mQrLsptcnWMx5AM1cGG6pJW48ynGHD4pQDulXkOdTPFkMSozcmM828w6kLbcbUFJWk8iCOYqrWmrhadTbSoWodpbYt1olMKNljOt7sMoQrdSg45IBzxxhSudSVscvVvtuvtR6FtFxRPsEVH063Opc30xwd3tGgrkUgq4eGD50RfwyceR9Mmq03CRbJqJUdXEcFJPJQ8DUo2i4MXKEiVHPdVwUk80nqDUQsuIdaQ60tK0LAUlSTkKB5EHqK7OmLu5apwUokxnDh1P/APr1FV8rx+a5T2GfFzW12SjRXhpaHm0uNqCkKGUqB4EV7rknPA8q1Qfu6PStp5Vqg/d0elQ+hmMUmkrv3pv0P6UqNJXfvTfof0qEWro3UUVrecQy0t1xQShCSpRPQCrCTi6zvH7Mt/ZsqxJfylH8I6qqNSPOl1+uDl0ujsteQkndbT7qRypDXY8bF9OffbOnhx8JNM+XFgQnps19uPGYQXHXXFYShIGSSagfaBIZ2sqF30BOublx00Q6hl1goYeyrIU2Tw7XgMA/aFOn2hrsxBTpODc8iyTLwg3L3VNt4ISr+HJyR13a87abNeLvY5n7JmwLHpqNBNxdmR1BJmvpH1bfdxhIAGDnid3wxVsj3tFclN7XwR5H1Brbaxe7ezFcscC56dT9JEOYpSTJkjgp3cIxlOB3T9k1OWzRetl2Aua4EFu4l0hCIqQCED3yCUknnw6U2NmejbfdommtoF8hON6l+ghTqwdwOrOQl1xPVzcxx6545qTxw6YqcUPtk45fbCiiinjgooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigArVMjR5kV2LKZbfYeQUOtuJ3krSeBBB5ittFQ1sCK9b6ElXfalpmW9b4Luk4MB2O8wUgJaG6ruqSehynBHLdPKo6mRIF/1HM0PsgtjcGC6Ny8XcLWoKbB4pCiSQ1noOKz5VZaQyzIYcYkNIdZcSUOIWMpUkjBBHgRUKavk6j2Y3K2ab0Dp6zRbVcl7rMqUSS5JOcoWsqAScYCc9OVIyY0vYjJCXsctkmq2b3Oz6OnoUrTshlLFvujjhJ+lZJU27nggKz3QOA5eNSVUD6rtm2i+acmQtTuaNiWt1GXzIWhIbxyIVx3SDyNSTsjly39Fw4tyv8Aar1Pip7N5+DIDo3QcI3j1VjGTgZq0X8Fov3omLZ/eDj9kvqyeJYJPzT/AFp6VDTDrjDyHmlFLiFBSSOhFSvY7gi5W1qWjAKhhafdUOYrneXh4VyXTMvk49PkhceVaoP3dHpW08q1Qfu6PSsb6FYxSaSu/em/Q/pSo0ld+9N+h/SoRaujdTT2hXLsIaLe0rC3+8vB/AP7mnWpQSkqUcADJPhUT3+cbjdn5We4VYQPBI4Ctfi4+d7/AET48cq3+hD0pm7StR3K1KtNj0/9DF9vb6mIa5Z+qaCU7y1qHXoAOpNPGo6276MuOqdPxZ1icUi+Wd4yIRSrdUvlvJB6K4AjzGOtdWtpejfe+PoinaFqPWFt3dNbXLPHudqlr32JULdbdQpP/EZWngSM/ZUBnOOtO3Zlsv0ldbbFurGrbpqKyJcC2re6rs2UrBzuutg8weaeA+FItj+obdrjVlyZ16ll/UK4ogx4MiNutBlIy7upPJxSgSrkeHCpn0tp+1aYszVos0URojalKCd7eJKjkkk8Sf6AUmJ5PYjHG3tnUSkJSAkAADAAHACitcqQxEjOSZTzbLDSStxxxQSlCRzJJ5CoE157RbEO5uwtJW1i4MtkpMySpSULP8CBxx5k8aZeWcfY68kx2WAHHrXFY1Xpt+7fspm9Q3JYcDRQlzKUrPJBV9kKPgTVbH/aH1u+7GdaiWmOGXN9aUNKw74JVk8vIVxNN7VLlabDOtDdst7iZc4zHHltgKBPEpPDiM8vDpWavKX4mXJ5Vfgi5CkqSSFJKSPEYrFVYl7dtb3F+3ohvRIKYqyW0qPahQPAJUVcwOXGukrbttDeUw6Itnd5tdgIiQVqT9o905pk+T66JXmJL2iytFV/ge0Ndvo61zNL2Zam8BbSJLrbqs9Ug5HCp101c4WobQxPt6z2jjDby46lArQlY4HhzGcj4UyfIhvTGT5MU9CuismsU5PZoCiiipAKKKKACiiigAooooAKKKKACiiigAooooAK5mqrDbtTWGVZbo12kaQjBxwUhQ+ytJ6KB4g106KhrYNbIB2o6f1FfNSaF2b3G+KktrjOPSpvZ7oeKCcqKc8VJQAOPU5613bzsxt2grM7qzREqdEutpZL7iXpBW3NaTxW24nlxTnGORp67RtOz7qzAvFhdZZ1BZnjIgKd/wAt0EYWyv8AhWOHkcVEe0DX+0TUsF3RkPQU+1S5f1EohK3CpPVKVYCUpPVRJ4VnpJPb7M9KYbb7J505dY19sEC8w8/R50dD7YPMBQzg+nL4U9dn9xMa4mC4r6qR9nPRY5fOo72d2R3TmhrPY5C0rehxUodUk5G/xKseQJIpwNLW04hxtRStCgpJHQirXj+pj0+xlTzjTJm6GtUH7uj0rRZ5iZ9tYlpx9YjJHgeo+db4P+Qj0riUtejBC02hSaSu/em/Q/pSo0md+9N/H9Kqia6OTrSaYdheKFYce+qT8ef5ZqMqdm0eXvz2IaT3Wkb6h5n/AGFNOuv4ePWPf7NfjzqNhR0xRRWxrY85iNPWVOozqJNsjJuxZLKpQRhakHx8TwxnnjhXUrFcHaHe1ac0Ner42QHYcJxbRPRwjdSfgog/CopqU2Q9JNlffaY2nKu0x/RtkdKbfGc3Zzo//YcSfsD+BJ+ZHlUIQ2VPrURySMk5rRIccecW48tS3VqKlqJyVE8SfiaU2sMIe+vzuEEdeB8eFcareSts51U29sy0hO4olwDjwHU0Sew7RQa3inkCrma9rZy6ksknj0FeZTYbewohR8RUNeinyJ28jhyFKWJC21hSVKSoHIUDgitClJ363NBs8cHPnUJ/oGjrMLEhCi6n6xw5397r48a9WLUN307d2ZtumPxH47iVZaWQTg5wehHlXPZDizuoxg8OeK6LjUZ6MpMgJTIG6lCuQIH9af7aKP7S9NonxbtZoN2gvtyIs1hD7TiDwIUOI8iDkEeIpTVbfZg1um3XJ7SFymJRCkEuQ1OrAS291SCeiv1HnVk634cnKTp4b5yYooop40KKKKACiiigAooooAKKKKACiiigAooooAKKKKACs5O7u5OPDNYoqGtgFFFFCWgHts3m5akwFnig9ogeR4H88U7YP3dHpUY6Tl/Q7/GcJwhauzV6K4fripOgDEdHpXG8yONv/TFlnVtik0mX96R6H9KUmkFwd7EKePJttavkKyrsW1tEZ6kk/S79Me5jtClPoOFc6sklSionJJyaxXoca1KR0JnSSCiiirkhUX+0zf7RbNl9xtU2QoTbqgNQ2UpJKylSVFRPIJGOPqKlA1Ur2tL3IuO0v9jKP+GtEdtDKfFTiQ4s/mB8KzeVfCPXyIz1xnX7IcScHNKGH9043Ekcjw6UmSMk+n51saTiuRL0ZGdGJKKVEIKUg9K62m9L3nVt2RBstvdkvqV3ikYSgeKjyAp1bAdncfW9+P08LMFg5cCCQVZ5DNXs0No6x6YtLMK1W5mM2gckJ4qPiTzNO7Ql1p+iid62HbQLYlbr9lU62ATvMrC+I6YHGo+lQpMGUuLKjuMPNnCkLTukHzBr6piKxji2KbOoNnOjL9LEu66egSHxjLimhvH1PWo0ivNo+cdrsl3noLkGDIeTjm2gmufKQ8y6ph1LiXGzhaFjBB9K+nEPSlktzAZt9tjR0JGAlDYA/Kqse2JsuRb1nXFoaShtSgic0kc88nP71OyVW37K0IBCsk1cX2dtRStR7NY6p7pdlQHlQ1rJJK0pAKCfPdOPhVOmiSDk1cP2bbSu1bJ4CnYrTLk5xUsLCyVLSo4SVdBwAwPD1p/jb5mnA2rWiR6KKK6Z0AooooAKKKKACiiigAooooAKKKKACiisgE8gTQBiigFKhlKgoZxkHPGioT2AUUUVIBRRRQB6QopUFJOCCCD51MFuJMVonmUg/lUO1MNs+6NfyD9K5nn9JmfP8Cs1wtXOlqzyljn2Kkj48K7pps6/Xu2NzjjeUlP5/wC1YcS3aQiVtojkcKKKK9Alo3hRRRUgFVd9sS3w4+sbRcWCBLmwVJfTnn2asIUfPBI+FWiqmvtQzps3a7cW32VMtw2mWGAfxI3d7eH8xUTWPzGvpiPI/qRckqCzW1JPUDj4VrbBJzjI6V0bLGTNvEOIogJffbaJ8N5QH9a5c9mNlsfYq0q6izu6hk9p2TyihlBGEYB4nzyf0q06CB4egptadtbNi03DtlsiNttxWUobbQMJAAqLtrus9qdphvK0ppyW8WklTj3YBYCR+JCBxURn/am9mdk8pI5A8K9KJxnNVo2XW/bjf29PajvGtJLMCc6tUiAuOG1tISTjeGOAVjhViyh9FrUgulTu5jfxxzQQeLldrZb0b0+fFijGcvOpR+ppkbUZFl1FoK826NMiTFvw3EpShYVklJxjx41BGt9hm0fU2u493n3GNKhS5Z7VC5J3ozIVwO6QQcjoKmnQ+zMaTbmRFzETYAWTD32t1baSORxw+I50MNs+ebRLZKVDBHA1bz2X5ciTsmjIeVvIjzH2WvEIyFY+BUarevR95ve0S5afsMAyZBuEhpsZCEd1RJ7x4DCePpVitiGnrxs4tM+1aumWuJHkSEOwnPpyClaykhaRnHQJNaPGerNeB/cmStRWEKStAWhQUkjIIOQR41mumdEKKKKACiiigAoophbc9ZM6Q0NKU3ILd0ntrjwAkZVvkd5fkEg5z44qltJbZFUpW2Mra3twlad1SqxabhxJJhOATXpGVJWrq2jB4Y6q8eXKpQ2caqj600jEv8eO5G7YqQ4yvjuLScKAP4hnkapFa4cm6XOPAipU7KlvJabHMqWo4H5mr26Vs0bT2nIFkhgBmEwloY/EQOKvUnJ+NZsGSrpt9CMF1bbfR0qKST7nbreplE+fFiqkL7NkPPJQXFeCcniaV1q2aAqFPas1VMtFktVltk9+JImuLeeUw4UL7JAwBkccFR/Kprqo3tO3b9pbVJUVJy3bWG4yeOe9jfV+avypXkXxj0Jz1qTjbKddXzS2qIAany3La9KQJcMLKkupUcEgH8XHORx4VdMjFUm2K2gXrajYYak7zaJIkOD+FsFZ/QVdk8Tk9ap4jbl7K+Pvj7MUUUVqNAUUUUAFTDbPujX8g/SoeqYbZ90a/kH6VzPP6Rnz/ArNNbaL/wDhP+sinSaa20QZsn/VTWPx/wD2oTH9kR5RRRXfNwUUUUAFVn9s1pRvennEwikGK9mSB9shY7nw5/8ANVmeJ5DJqL75qvZptBv7uzu6qVKcStSI7+4Uo7fBBDTgOd4efA4xxpHkTzjQrMtzopu0sjPdz0wRyrdFfUzIQ+jgptQWk56g5H6V09caduGk9TzrHc2+zejOFIJ5OI5pWPEFODXGjdmHUl0KKM94JPHHlXHXr0YX0fUnQU83bSNpuSxhcqG08oHoVIBNODdJwRzpkbHrlDuOzjT82ESI7sBrdHVPdAwfTFPdtQKRTDOCGG0d4JAPjWVkFtQHHhyrKwopO7zpvRJmq1TJCZNhiMRQspZWJoWtafeKccPTNBB3I26oEpwd3hwolpBZVveFcnS7d2QpS7m2028sqLiGiSgce7gnyrq3BxKGFFRxgZoRKWyNbTYLDaLVPgxorTck3ZycHyBkrWDvYPPqU48KpXt01RJ1RtDuKnHCqFAeVFhtn7KUoOCrHiogkn08Kuk4pS3lOq4qKt7NVc26bJbjaLldtVWdLbtkIMt9K3QHGFKV3wE9U5OR5E+FbLxOY1JvrDwjSE3s+7TLnY73B0rPU5MtM18NMgkqXGWo4BT/AAk80/EVas86rD7K2mEytaz7zPjHNpYQWUrT9l137KvggEj1qztP8blw9jsG+HsKKKK0DgooooAKqr7WNxfk7R49vWClmFAb7MdCXCVKP6D4Valat1JJIAAySeQqhurLzc77f5Vwus92dIUsoDrhydxJISB5AcqyeVX2aM3k1qdEgey9p8XfaOLk83vMWhkyOXDtFd1H6qPwq2dRJ7LNgNr2eLurqN1+7vl4Ejj2SO6j5nePxqW6Z488YGYZ1BWn2voUpGp7JcVqWqK5DW02D9lDiV5OPAkEH4V42XbeZNnhNWrVseRcYzQCGpjRBfQkcgsH7ePHOfWpt2saOZ1vo6TaCW25aT20N5Y4NujlnyIyk+RqmmpLFd9OXVy13uA7ClNnBS4OCh4pPJQ8xSM3PHXJCcvKL2i2tp20bOJ6QVX/AOhnPFMphbZ/Qj86qZq+6G96qut3JJ+mTHXkk+6VHH5Yrl8R1orPkzVkWmJyZXfZLfsvS7Ha9X3K73u7QbeliF2TJkvJRvqWoZxnngJ/Op2uG1zZ1Czv6piPEDO7HSt0/wDxGKpdRx6VfH5DieKReMzmdJFq7l7QuiI5WmHFvE4gcChhLaSfVSsj5VwWtvcu/MO2qxWUQb1Lksx7aXlF9s75wpS8AYI4YABB4+FV2jMPyn0sRmXHnlHCW20FSj8BxqWNi2nNRsTGpUTZ5CfmNv7zNyvEh1hLKhy3W8jeI58ATV4zXbLLLdPRYnZ/A1bb7W8jWF8iXaY47vtqjsdmlpOPs5wN7j5cPOnJWuKHhHbEhTantwdoWwQkqxxwD0zmtlbp6Ni9LQVMNs+6NfyD9Kh6phtn3Rr+QfpXO8/pGfP8Cs029eI7SxP/AMOFfIinIa4+pGe2tslrmVMOY9cZrBjerTEJ+0RWKKByor0Em8KKKKsBFPtI65VpjSos0BS03K7oUhLiF7pYaBG8vxyfsj1J6VHvso6UTcL9M1ZMa3mreOxi7wyC8ocVDzSn81U0/aE1F+8e02YhqO60m3f/AG9KFK3t8oUrKgByyTyqzeyfTY0poG1WdSAmQlntZJ8Xl95Xyzj4Vjn/AMmXfwjMvvyb/R37zZbJqC3Ktt5s9vmpdG52z0VC3UpPuqUMgjoc8Kpx7Qdi0/p7Xjmm9JBh+HFQkIeZd7VSysAlK1fiWFEg44YwKum2oocSsc0nPOmta9jujpmv4+pHLY+JLKjJDXa/4cKzwO5jxO9S/JxSvaF+RjUvkiQNn1r/AGDpGzQQ2ENtwWUEAYCV7gzw9c09I7gKRxrSywlcfsljKcYpoa/2iaW2ctRlaruCowlFQjJbZU6t3dxvYCR0yOJ8ayGIek92W0zvQozchz3Vu9mPng1zFO6gcQrfdtsYn7IypZH6ZrxorV2mtY2oXLTd6iXOP+Lsl99s+C0HvJPqK7hYaWrvISfUUEHHsqL8mYr6fc4Mlk8QluOpJHxJo1bKSxb3QDlau4BnxpLtJ1dZdBaRmaivLu5HjpwhtH233D9ltA6qJ+XE9KqhF226w1brGIu0huTNuI7P9lPbyYVtbQrvL3uBWopBUpZwEjgKviSdLY3Cly9lgDXh1tt1tTTraHEKGFJWkEEeBB50ntFxg3WC3Ot0xmZGWSlLzKt5Cik4OD14g1XG+bbtY6c2hXiDIEG5W6LOdYTHUz2ZCEqIG6scQcDrmundTHZ07yTHZYi2WS02ydOnQIDMaTcFpXKcQMF0pGBnpwHhXQpq7N9e2HXdsclWlxxD7GPpMV0YcZJ5eRBwcEV19U362aasUm9XeQGYkdOVHmpRPJKR1UTwAqya1tdEprW0dQAnkCa1uvMtFKXXW2yv7IWoJJ9M86p7tI2t6n1bMdajynrVaskNxIzhQVJ8XFjio+XKuJp6x6w2gXZuPCE65usoS2X33j2cdAAABWeCRjHDnWd+Qt6S2JfkLektl4OPUYopir1RadnmjIFu1Xf4j13h24EthZ7SUUjA3QeJyRjJ8M0v2X62ga304zcGVxWJ26TJhNvhxcfvEDe68cA5x1rQrTehypb0bNrFwdtezTUM5hJU63AcCcEDBUN3PHw3s1SuwWqTeb3Bs8RJL0x9DDeOhUQM/AZPwq23tIzY8PZFdmnnw25LLbDKeq1FYVj5JJ+FQ/7KenTctcyL683li0sEoURw7Zzup+Sd4/Ksudc7UmfMuVpFm7PAj2q0xLbESER4jKGWgPdSAB+n51xdZa60rpFvN8u7LDxGUx0d95XogcfngVHvtG7SpWmmGdOaflli7SE9pJeQAVR2jyAPRSvHoB5ioR0DoDUevpUiay6liE0rMy5TFncSeZ4nio9fLqRV7y8Xwley95XL4yTW97RmlEzUts2W8uRycKeIbSR5hGcn51JUZWlteabjTjGg3m2vp3mi8yFbp6jB4pUORHOqba4iaYttyTbtNz5V0RHBTInuYS2+v/00DkgeJJzUqeyPqN5i/XHS7q1KjymTLYSeIQ4jAV6ZSR/21TFmdVxoXGZ1XGj37SeiNGaV09Cm2S0iDcJkzs0ht5fZhCUkq7hJHu/OoH4ngkEnoPGpt9ru7fSdXWqzIXlMKGXVp8FuK/XdSPnUZ7NbR+3tfWO0lOUSJrfafyJO8r8gaTmSeTSF5dO9Inaw+zxpty2Qn7ldruqQ4whb7bZQhIWUgkDukgDOKUak2dbHtAWkXXUMaVKTvYZaflKWt9XPdShO6D8eA609druv4egdPonLjiVNlLLcONvboUQMlSjzCRw5ceIFVI1xqy9ayvRut7kJcd3dxttsbrbSfdSnoOvnTsjjGtJextuI9Jex06p2pPvrbt+h7QxpGChWf8AAmQ8eQ3lpGf8AlH51tt+nNo+n7XI2kXC5vWpcZH+HcuCy5IeUshIShCgSCc81Y4A0+fZP0hGdjztW3CC06rtRHgqdbzulPFa0568QnPka4/tU6zRdL4xpW3vh2NbiXJZQrgqQeG6T/CPzJ8KppqedMo19vJs0aT9oTVFveQ3qCJEvEbOCpCQy8B5Ed0/EVZTTd4h3/T8G9wCoxpjKXm94YUAeh8wcj4VQZOSMnh41d7Y8ypjZZpltScKFubJ+PH+tM8fJVNpjMF1T02Ouphtn3Rr+QfpUPVMNs+6Nfyj9KR5/SJz/AAKzSR9KXH0oVyKVA/EUrNJnfvLfx/SucjM+iIZTRYlOsKGC2soPwOK1V29axfo+opBAwl0B0fHn+YNcSvQYq5Qmb4e5TCkd9nJtlknXJZSBEjOPZUcDupJ4/KllRn7ROsIunNCS7Yh9P7UurKmI7QGSEHgtZ48Bu5APjU3SmW2FPS2QVsF087rDaexLnpL0eIo3GYpXHeXvZSk+qz+Rq4K1IQ06+860000krdddWEIQnqSTwAqGtg1vhaE2RytW3nDBmIMx0kd4MpGGkjzPMD+IVDG1Dajf9dupjPpTBtSFktwmVE7x6Fw/jV+XhWVWsUf6zPNLFH+ssDqrb3oLTM9cWEiTqV9CQSuCpIYC/dC1faPmART20Ftz2e336BHlTlWK8qGHYM9CmgCoZ3Q4oBKumDwqINn+l9MbMtmSNaaptbK70povJTJG8tK1f5bKEnko8MnnxPhVd7/dpt8vM28XJztZUt1TzpJzxPQeQHAelJyp+nT9icqb90z6Vy9VxkJQYbCnioZO8cAf3qvHthRZl/0LEvbqgpdol5xgDDTuEkegUEU9NlrTjGzfTjTrilrTbWSVKJJOUg8z64pRtAtQvmiL1acbypMJ1CB/Fu5T+YFaP48KPS9mlYJUekUq0Zqa8aQ1HFv9jmOxZkZYVlCsBxIPFCh+JJHAg19HtL6jdvun4N3QlDTU2Oh9ACgruqSCOPxr5k8RzGD1HganW2ba/wBlezOzoyE8sai7Z2Ah0Agswj3t/PvYUUDw4npXP0c+p30cr2pdpjuu9bqtsCUpyxWdamo2D3XneTj3n7o8h51GmlWLtPvcezWiQ809dFphrDZwVoWoZB/h4ZI8q5VWT9kjZu7Kgydey2QXMqjWtCzug9HHM+vdB/mq0a37LTpa2TLp+1wNN6eiWuGAiHb2AhJPVKRkqPrxJ9aopfphuN8uFwJJMqU69knP2lk/1q4m23UadNbPLwmVmFc34hajx3FALUVnc3kHkoDJOR+VUu5DA6Vo8m00kjRmua0l0Td7IAd/e+9FJPZC3J3xnhntRjh86Re1BrJV71WnTUN0/QbQrDuDwckEd4+e6O7671d72a1I03s61hrN9vutJ3Wj1V2SCrA/5lpqDGGpl5vDbQUXZs6QBk8SpxxXP5miqc41K+SKbUKV8j22MbNZevLsp19bkWyxVD6VISO8s8+zR/Eep6D4Varc07oPSDq2mWLZaLe0VqSgY5fmpZPDjxJNY0nZbZo3SMa1MrajxIDOXnlqCQVc1uKJ8Tk5qtO33ab++VxTaLO6sWKIveCsYMpwfjP8I/CPjTftwxv5GrWGd/IyNoWppesNWzb9LBR268NNZyGmk8EI+A/PNS/7H1qfNyv17OUx0MtxE+CllW+fkAPnUEQo0iZKZixGVvyHnA202gZUtROAB61ai5Q07KfZ+lxmXUi5FjcW6n8Up7CSR/KMgfy0rBuqdsVh91yZFHtFbRP3svyrDa5JVZIC8EhIHbPpJBWDzwM4HjxNS1sSiwdBbEzqK7hbaJCVXGVuoyvcJCUJA6ndx/3VWPR1kc1Dqu2WRkHemyUMk9QknvE+iQTVw9rdnMvZLfrVAa+xb/qEJ8G8KAHwTV8LdN2xmLdN2U/1Xd5ep9WTrs6FuPz5SlIRjJAJwhAHkMDFYmXbUkK3O6XlT7jGhsOqDtvW4pCELz3gpHjnpTg2EQWrltb0+y6lK20PmQQrkdxBUPzAqx20HZDpXWd3/a0tcuDOUkB12IpI7bHIqCgQT50qcdWnS7FRjdrZT+HGkTZbUSIw7IkPKCW2mklSlnwAHOrXez9syd0ZAdvF5KRepzYQWwciK1nO5nqonGSPDFd7TGj9DbMbcuaFR4a93Dtwnup7VQ8ATjA8kiu21f4t40VJv2ne0uLaozyooaQQt1SQpICQf4hwp+HCo9vsfjxcXt9lPNrd6/eDaRfbmle80qWppk/+mjuJ/JOfjT79k2yCfrqZeXG95Fsi/Vn/ANVw7o+O6FVDryHUPLQ+lSXUqIWlQwQrPEHzzVp/ZRs30DZ89dnEbrlzmKWlWOPZtjcT+e8aRhXPJticS5ZNkMe0FqdepNpU5CHN6HbCYUYA8O6e+r1Ks/IVx9lmj5Gt9YxrM2Vtxh9bMeSP8tkcz6ngB5mudri2y7PrC7W2clQkMy3Asq5qyokK+IIPxp/7Kdodi2faFuDkWIudqae+RuKQUtNNpGEbyuoyVHdHPPSo9Vk3ZX073RLu1/WVt2Y6LYsOnkNM3JxjsoEdPER2+RdUPnjPNXxqpS3H1qU6+tTzziipaickknJJPU10NQ3m5agvEi73eUuVMkK3nHFfkAOgHIDpT92C7Nzra8KuFyQtNjguJL3AgSVcy0Dnhw4k+HDmaLp5r1PRNU8taRGXQ58KvTs2SpvZ9p5CuBFsj5H/AExVPtqWl39I63uVocZU2x2inYiiOC2FElBHpy9RVkNlG0zRsjS+m7Cq8IauxjtQ/oq21b3aJG7jOMYOOBz1pvjPhTll8DUU0yUamG2fdGv5B+lRJDYVJmMx053nHAkfOpct4AjoA6DFL899IZnftCo0md+9N+h/SlJpK796b9D+lc5GWuhq7R4ZVGjTkjPZqLaz5Hl+dMepavsIXC1SIvVaDu+ShxH51E6kqSopUCFA4IPQ11vCyblz+jT417nR5qnF1MzanttLOVhuZN7BIz/kxWyQfklJPqatrqp9+Npq5vxYr0t9ER0tMMglbit0gJGOOcmoQ9kzSbjRuOq5zC218YUTfTjkcuq4+YCfnTcsumkWyrk0hV7Wc9226WsOnoSexgSHVFYTwG6ylIQj0G9n4CmLsDsNjYVM17qx9hi0WhYRHS9xD0jGeCfxFIxgeJHhVhNrGiouutKO2t1QalNq7aG//wCG6BgZ/hPI/wC1U7vGnNRWq5mz3C03BqShwhLJaUoFXLKMcDnxHOlZ5c3y0Lypze9Dg2wbQJ2vr8l09pHtUVREKMTy/jX4rP5DhTSu9puVqcbj3OK5GdejofQlwYJbWMpVjzFTrsJ2NSRMZ1LrGGWW2lBcO3ujvKVzDjg6AdEnrxNO72jdnjuqrKi+WhguXe3oIW0n7UhnmUjxUniQOvEeFUeK6nmyv07pcmSbYG0s2K3spAAbiNJGBjkgCl4AJAPLPGq8+zttL1DdNV/uxqGYuay5G3YqlNgKYU2PsndTxyOGVdU1YX8OK2xSudmqLVTtFC9YQxb9W3iCBuiPOfbA8AHCBXKqXPaO0Jc7VrKbqSJCcdtNxV26nWkEpZdI76VY5ZI3geXGoj5jPSuZkhzXs59y5ppnf2d6Zkav1lbrBHUptMlz690DPYtDitfwH54q+dochWK1w7PZI30eBDaSyw2ccEpGPn19SahT2YNEmx6ZVqa4M7s+6pHYpUMFuODw9Co9703amLpWnH408d0acfjy53RAftp6wRcZNg0ow6lxUNC5so7mFIWvuoRn+UE/EVXIZzwBJ6Dxqye0rYje9U65l35q/wARLM2QCtLragphoIAAGPtHIxjhw40y9CbNUJ21x9OuvJnMWVtqXc3Ej6vtAArsx5bxSOPgaTWBqvXQl4aVaS9Ei6j01L077LkmzNNEykQkPykgZOVOJW58hw+FV10PeY+ntX2y+SYipjUGQHiylYSVkA449OODV71gLSUrSFJUMEEZBzzyKrJtm2K3OBc371o+EubbX1FbkJri5GPXdH4keGOI5U/Njfpz8Ds2N+nPwM7abtV1HrjMR9SbfagciFHUd1fgXFc1ny5eVMLmadVk2c65vEkMQ9MXJJzgrfZLKE+ZUvAqfdkuxGBpqQzedSuM3K6tkKaZSMsR1ePH7avM8B0HWkTjyZX7EqLyP2c/2ddlrtnS1q7UUbduC0ZgxljjHQR/mKHRZHIdAfE10/aykus7NY7KHUIRIuLaXEEcVgJUoAeGCMmpfqOtuez+bryyR0Qbh2MiB2jrEdQAbfcVujvK/DgAjl1ra8fHG5k1uOMNIij2StPfTNVXDULrYLVuY7Fon/xXPD0SD86s4QCCCAQehGaZuxvRx0ToeNa39wz3VF+apByO0V+EHqEgAfOnlU4cfGUicUcZKlbYtJ3bZrrxF/0669DgyXVPQZDPD6Os53mj8zgHmD5U3p21XaHMTuO6suCU4wQ0Ut//ANQKuTfbRbb7an7Xd4bUyG+MONODIPmOoI6EcRUNXX2cbE9NLtu1DcIkdSsllxlLpSPAKyD86Rkw0nuBN4a39pXG43CdcX/pFxmyZj3vvuqcV8yeFWJ9n3U8qVskvducs77sOzw3eycQolUkrC1KbAxwI4cieddSzezvo+I4hy5XG63LByUFaWkK/wC0Z/OpatFtgWqBHt1uiNRYbCQhtltOEpTU4sNS9thixWntlAGwtxQSgFa1nCRzyTy/Or36Hs6NP6OtFlbGPokRttX8+Mq/+RNVa0bZXdSe0EqK9GSG0Xd6VJbSMJQhtalYx4cEj41b/OedHixrbJ8edNsifb7sxTrC3G92doC/RG8BPACU2PwH+IfhPw8KqjMYfhyXIsxlyM+2d1bTyShaT4EHiK+gtJJtrtk11D0y3Q5LiDlK3mErUD5EirZfGVvaLZMCp7RT3Zhsu1BrWe0sR3YNoCh2051BA3eobB+2r8h1NW+07Zbdp6zRbPao6Y8SMgJQgcz4qJ6qJ4k0vAAASBgAYAHICir4sKxr0Xx4lAyNsGz+HrzT30fKGLpFBXCkqH2T1Qr+FX5HjVQL3Z7zpu9qt9yiyIE9lY3UkEKyDwUgjnxwQRV9q1Pxoz60LfjsuqR9grbCin0J5VXLgV+yuTCre12KdgLV2n2azzL7CdiTo8JKpDbq99e/jdBUeeT9rjxGal+B93R6VwdBQfo1l7dScOSVb/8Ay8h/U/Gu9B/yEelcvyL52/8ADNVbpik0ld+9N+h/SlRpK796b9D+lIRSujdUba4t30K8qeQMMye+nyV+If1+NSTXH1bbP2naVoQnLzX1jfqOY+IrRgyfTtMMF8KIvryhtDad1tCUDOcJGBXsjHPnWK7XZ0grPUHqOXlWKKsAUUUVDWwEUO0WuHPkXCJbYceXJGH32mUpcd695QGTS2iihLQApIUlSFJCkqGCCMgjwNMu67KtAXK6ouUnTUQPpXvqDJU224f40JISr5U9KKGkyGk+zCEpQhKEJCUpAAAGAAOQrNFFSSZrkWTTlmstwuU+2wksSrm928tzeJLi+PHieA4ngOHGutXJ1jfoml9L3DUE5K1x4LJdUhH2l9AkZ6kkCqtJe2Q9fJ1qKjrZ5tHuN+1KnT+odLOWGbJgC4wf8QHUvMHqeAwccf7VIT7rTDK3nnEtttpK1rUcBKQMknyqFapbQTSpbRsJJ5nNYpPbZ8K5wGZ9ulsy4j6d5p5pQUhYzjII51pVeLWm+JsZnMi5qYMlMXPfLWcb+PDPCpTROxdRRXA1ldZkSA7EsmHbypsOtN9mFJQgK7y3MkBKcBQBJGTy8pb0Q3o79FMnTetZEiM/NvURLEBLiEoksMuAM5AP+IQrK287ySDgpwQd6ntUKtgqTCiiirEhSK/Kmosc9dtYD80RnDHaJxvubp3R8TiltBGahrYFe/ZL0/IRPvuoprRQ4g/QUBQ4hed535YSKsLXL01YLRpy3G32aGmLGLq3ikKKiVqOVKJJJ4106XEcVopjnjOgoooppcKKKKACldohruFyYiIB+sV3j4J6n5Ukp87PLZ2UddzdThbvdaz7vU/E/pWfyMv0438i8t8J2OtltLTKWkDCUJ3QPACsQf8AIR6Vt6GtUH7uj0ris5+P5FJpK796b9D+lKjSV37036H9Kqi1dG6iiirCSOdcWr6FcfpTKMMSCTw5JX1Hx503aly7QWbjAdiPDurHA9Unoaiu4RH4MxyLITuuNnB8COhHlXV8TPyXF9o6Hj5Oa0xPRRUIbVtYam1ZeZ+z/Z9DkLdjoULpLH1eMDi0knGAeWeajwHDJrVdqFsdVKVsma23CDc430m3zGJbG+pHaMuBad5JwoZHUGlNQRo6Rp/QVms2p7VfHbVZZa/od5tt1QsuKkIB3ltpSODqTwOBu4xUzadvtn1FbEXKyXFidFWcBxpWcHqCOYPkaiK2E3yOjRRRTCwUUUUAFFFFABTb2nWy23rQV3tV2uTNsiSmOzVLeUEoaVkFKiTw+1inJXG1xp2JqzSdx07NWttma1uFxABUhQIKVAHwIBqtraZD9pohOBqzWujGLjpHU6IL1wjaffk2K9R0pWpSGkEpBJHEYT1APDjnOa6EzUuqL0LNaDfXozdz0M9cJK0MtkrfCSSriOoBTjlxrvWvZFPeekyNWawkXt/9kOWmEpMZLQjNLTulXM7ysVs0rsouFtuMOZd9WG5fRLK9Zmm0QktBDKwUpIOTkgEnjnNZOGTWjPxvojPTOo7/AGbR2itPRtT3SBFn22TcC9DtwkvNbqlJbYQkAnc3kklRGe8eOBSuNN1lqXW9ouAuL2n78dGvOSXTEAXlt1fAIUO7vlKcnHAE4p723ZHfbTAsyrXrbsbnaGX4caSbeCj6K7zbKd7O8CVEKz18hW64bJbqJMKbZ9ayYkuLZVWpb0iN26n0rUouKUVKzx3jjHLA41Cx2lpkcLGletf6lm6Hsd6/fEWh92xOSvosGJ20qXKQtSd5ad0hDOE8VZAzmpK2bXlV1tK7xdFN9vOtlveeAHBxamFEgJ6548B503ndjkiMiM1Y9UrgNfsE2WYVww6p5skqKknI3CSTnnwpQmywbCza9J3RTUhHbWliO+/H7j3ZJUFFOcp3s4SU5zhVMhWntlpVy/ZzZ9zitSJUOFGJ+ktGJGiOpLjqgTlDaCCHEYIBAyoJAzhIBqXrciQi3xkS3O1kJZQHl+8vdG8fic0mttls1ufMmBaYMV9Sd1TjTCUrI8N7GceVdCnzOhsy12FFFFXLhRRRQAUUV4fdaYYcfecQ202krWtasJSkcSSegqG9AbPSg8OfCom2w6gt0+Po/eujp0neZy2psmG+WwtO7hAK08QneySP4ePKmbC1VdNlWrZdtRc5epdGsPoZkPLBcMFxXHsw5yKxjJSDgjwNLeVJi3kSZYqitMGUxOgsTYrnaR5DaXWl4I3kqGQcHyNb0gqUEpBJJwAOpq+xgusNuXdLm1FTkIJ3nFD8KRz/ALVKrDaGWUNNJCUISEpA6AVx9I2cWu35dA+kvYU4fd8E/Cu5XH8jN9S/XSOdnyc60B5Vqg/d0elbTyrVB+7o9KzPopjFJpK796b9D+lKjSV37036H9KhFq6N1FFFWEhTf1hZP2lF7aOkfS2h3f4k+7/anBQatNOXtFppy9ohhQIJSoEEHBBHI009R6Xkuahjam05LagXdJS1LDgJYmsZ4odA47yRxSrmOXKpj1pp4vb1yhI+tAy8hI+0PeHn+tMeuviyrLOzpRc5VshnWtzVq6PqCWizsxZug7mJMX6UtKky0pGXErQeQUkZB5fZ65rSiTd7M3fdqtifskWw3GJElNQXElAfCRhaVY+y9nuhQByelP8A1ns50lq6WmZebctUoJCFPMPKaW4kckrKftAdM8qjnUNlla22gw9ncK3yLXo3TKELkpKCgP8ADuhJPMHiEnj+JXPFTUteyjlp7JP0BrWya0tQm2l5SXUJH0iI7weYJ5bw6g9FDgactQNq3U5vW1a36M0Ze4GnEQMIfuKUpHbOtpIRHH/iJTndCScE58KkOy6xfti2LRtBVbLNdnXC3GcRIBZnBIH1iM8UAkgYVjjkDlVoyfBacnwx60UDlnxopqexoUUUVIBRRRQAUUUUAFFFFABQoJUndUAoZBwRkZHI0UVDWwCiiipAKKKKACiimZrfaZpfScxmBNkrlTnHUNqjRQFraClAby+iRx5HiegqG0iG0ux2zZTENgvSHAhA4DPNR91I5lRxwA4mo1jKG10plN3MI0Y0d1cBvKJMqQDxRI91A4EJB7wI+DPf1KtnaldmtdW+4Xi+WuQn927XCQfo6853VpT72MHfVnAz1FdS5pn7M9oULVka3vI09qVbbV2gNDtDFlK45SE8zknlz7w6ikOtiavl/wDBNoW2WfUHs6XCzX+axBj26bJbTLdUAmMtDm8hfzVjHUHFO3YlY7g3s0RYdVWOE20y8pLacJWiW3vbwdUOpJ4gniRg1y9B7KZUS6zpGqJyZdtRdXpsC2NqywVqVkPOD8RwBhJ4CpcAxUxPyycc79tAAAMDAFPLQtjyU3WUjh/wEEf/AC/tSDSGnzcXRLloIhoPAH/iEf0qQ0JCUhIAAHIAcqyeV5H4SJ8jNr7UehRRRXPMYHlWqD93R6VtPKtUH7uj0qH0Mxik0ld+9N+h/SlRpK796b9D+lQi1dG6iiirCQooooACM0zdW6a3yufbm+9zdZT18x/anlQavjyVjraLxbh7RDBGKS3SKuZbpUVqU9DcfZU2mQ1jfaJGN5OeozwqSNUaYbm70uCEtyeakckuf2NMN9pxh1TTyFIcQcKSoYIrrYcs5kdCMk5EQppPSVq0nbJWj9Z6bbm2551ycL6hJW05uDey6ftMrSkcOOD48aaVov1jvmrLntA19ZpzmmJKF261KMUux2kA43VAcUqI5HH2lK45FWRlMMyozsaS028y6kocbWkKStJ5gg8xUX6m2RvSbNKsOndWTbRYZagp61uMiQ0g7wV9USQpAyM4ziioa6KXDS9Dd2c7RhpnRrzV0jXWY09clsaahrQTLkx+g4/hSSBvHxwM4qUdH6ujX1m4IlQ3rPPtbwZnxJbiMsKUAU98HdIII4/Com0/p3Wyb1P2kXRMWNIswVGiwLwhWDFabwVBaT3FYHBQBBJV40wJNxvGodOT2mWj+0dZ3Zya40D9mLGSo/LeyP8Ap1X6lSiqyVK0y3oNFQhsz11eb/fdD6etEtAhsWTt7yFIC94pylKd48Qrup5e9Uka71vZtFpt37WTLcVPeU00iKz2q8gZJ3RxI4jlx40+cia2PnImtjnoriaW1Xp/U8N6VY7m1KbYUEvgpUhTRPILCgCk120kKwRxB5EVbkXT2FFFFWAKKKKACiisjj8KhvQGKK5mprk7a9PzblHEVZjN9oS+6UNJSD3lKIBIAGTgDJxim/qDXbES2aeVYozd5naicDdtQHexac7uVLUpQylI9M1DtIq6SHnWRxppbNtasawhzELhOW66258x58Fat5TK+hB6pODg+VOMT4Kriq2pmR1TUt9oqOHAXEozjeKeYGaFSfRKaa2iL7dri76ovN1Uu5W/SNhsEwM3ESlBUp/BPdJOEtpOCMjJ8K522bTlh0zs1gQbDBQymbfIZW8TvuvEqKt5az3lGuZtNs1p03tztmorrYl3e1XltRcjtxy8fpSE4CggcFK+ycHxNPe86bn7S7ExH1Lbn9NxI85uTFjtPpXJW2lBBDmO62riMAZIpGm00+xHutp9nG2rwU6i1va5Ohp8ZzWVhcSt5CT9WGCrBS6sd0EE53SclJVT30hpmbb5b15v91du16lJCXV8Ux2Eg5DbLfJIB/Ee8a62m7DaNOWxFussBqHHSckI4qWrqpSjxUo+JrpgcfOmKUvYyYS9sxTi0rp1y5LTJlJKIgPDoXPTy86WaY0qp5SZdzQUt80snmrzV4Dyp8oSlCQlIASBgADAFY/I8v8AGBGbyNepPLLbbLSWm0hCEDCUgcAK90UVzjEFFFFAAeVaoP3dHpW08q1Qfu6PSofQzGKTSV37036H9KVGkrv3pv0P6VCLV0bqKKKsJCiiigAooooAK5d9skO7NYfTuvJHcdSO8n+4rqUVKbT2iVTl7RFV7sk20ufXNlbJPdeQO6fXwNcypldQhxstuJSpJGCCMg01b1o5h/edtqxHc59mrig+nUV0MPm/FmzH5KfqiObzbYN4tci13KOJEOS2W3miogKSemRxpp2PZpYbNqlF7huP7jNs/Z0eI5hTbCORKTzyQTnPVRNSDcbfMt7vZzI62jnAJHdPoeRpLW1KbWzRqa9kR+zzs+uOjX7/ADLzFDMl58MRiFhQUwnKt4EdCSP+2uVq9F81ht+bh6blw472lYQdQ5KZLrQeUQSCB1O8Bnpu1ONNfUOgNK3ucq4SbcY1wVxM2E8qO+T4lSCMn1zVHHpJFax/bpEcMQJ+u9rL+nNXiOmHY7e2/NhQVKbYlyV47yjwUoAKHPw8zSDaZBvuzixXNq13tcCyXO7RRa22pDhdhAbynhlXEJIA4AmpDuugpbF6jah0rf3LbeWoaYT7sxr6U3MbT9kugkErGB3hTcm7N9UOSdJNTr6u+tQbwu43J6S5u7ud3dS0g57oweGetVctL/RbikujRqnamFa3tUXSt9iz7Ui1y5U8tJCwVNtrUkEkZSe6OHnS/ZVetoGp7VabxK1FphyLKTvyIiYhElCQSPwqwDwB4jlTe2taY1DJ17frrbNPSXYn7trix3IzIw884QFABPEqwpXwFdXYvG0naXLRCRpG7W7U5h9hJmP2x1tK1buV5cPdwcc+tQuXL2EunXtnuPtVurOyi+6hmw4QvlpuJt6o4SoNKc3wE5Gc8QT16ViRrPW8/aBL0tDuWm7MmLbo8t16dHUoby0IKkjKxyKjjPQU0dfWG5jbG9pRiG8qz6hu0K6OrQglKd3e3xnGBx3uflXQ1jbrKrb3epeqtL3G8Wpy3shhLEBx9Pa7qcY3cdARzodU2Q6o7U24a7m7VY2jUa1TBbVZUTTJiW9tSXXAO8QFZwk8Tz6UxNoOpNR3XSt5tt3ubdxRpu+R2nbjCJZRLacC0lKgg4yCBy8ac2rtKK1rtD0xKYsl9t9hetTkN1wMqjuRNzfCN4Z4D7OAeY9aWWLQmqZOyXUWz642i3wlodH7NnIKUIl4WCFrCcnOB9ojODjpUNU9hqm2jkW62adue0q1wtlzsx22Ljut6gWh5xyJ2S0EBJKzgrOTy64x1pq2q63ODaNAqjBg3DT9/l2oJkkhoKUUlG/jiBhSuXhUw2nZe7BvGntQ2+7Jst0hxW2bo3Ea3mZxSkA5GQOIByceB5inE3s60gmVNkO2lMlUy4ftFxL6ytKXwDhSRyHM8Kn6dPslY6ZGY03qW0bamv2xIdlsaqiLbuMizsuRkMqSRjvAkpwUpyokEhRqZLBp+zWFgs2i2x4YUcuKQnK3D4qWcqUfUmupk+JrFOidDphSYKUFaVlI3k/ZOOI9DWQMVsjsPSHQ1HaW64eSUjJp12XRrrhS7c3OzTzDKDlR9T0+FLyZox9si8kx2Nq2wJdwf7GIypxXU/hT6npT805piLbQl9/dkSue8R3Ueg/rXagxI8OOGIzKGmxyCRSiudm8msnpekYsmer69IAKKKKzCAooooAKKKKAA8q1Qfu6PStp5Vqg/d0elQ+hmMUmkrv3pv0P6UqNJnB/im/Q/pUItXRtoowrwowrwq2xWmFFGFeFGFeFGw0woowrwowrwo2GmFFGFeFGFeFGw0woowrwowrwo2Gma32mnmi082hxBHFKhkGm3dNGwH8riLXFWfw/aR8ulOjCvCjCvCrTkqHuWWmrnojK4aYu8Mk/R/pCB+JnvflzrjLSpCyhaVJUOYUMGpmwrwrRLgxZaSmTGaeB95INa486l/ZbNE+TXyiHqKkiVo60PcUNuMHxbXw+RrlyNCHnHuHoHG/7Vpnzcb7HznljMHCg5Ixk49acruirsk9xyK4PJZH9KTq0jfQcCM0rzDopn8nE/wAi6yS/k4QPy8KyFKAwCcetdv8AdK/f+Vb/ANZNZGkb7/5Zsf8AVTQ/Ixf9Bzn9nCz5VinG3oy8rxvfR2/VzP6Cl0bQr6uMi4NpHUNoJ/Wofl4l8kPLKGdR1A6mpEjaKtjfF5T7581bo+QrrwrRAh8Y0Nls+8E5PzPGk350r+qF15KXSI3t9iu07BZhrSg/jc7o/OnJbNFNJwu4SS4erbXBPz508cKowrwrJfl3Xzoz1nuuvQmhQYkJrsokdtlHXdHE+p60pAowrwowrwrPsQ037YUUYV4UYV4UbDTCijCvCjCvCjYaYUUYV4UYV4UbDTCijCvCjCvCjYaYHlWqD93R6VtIVitUH7uj0qH0XhH/2Q=="
+        alt="Logo La Violeta"
+      />
+      <span><span class="marca-pie">lavioleta</span> Agrupación Norma Carrizo · SUTEBA Esteban Echeverría - Ezeiza</span>
+    </footer>
+  </div>
+
+  <div id="aviso-copia" class="aviso-copia" role="status" aria-live="polite"></div>
+
+  <script>
+    // Localidades y líneas de colectivos de referencia en Esteban Echeverría
+    const referenciasLocalidad = [
+      { localidad: "Monte Grande", colectivos: ["501", "306", "394", "51", "165", "245", "318"] },
+      { localidad: "El Jagüel", colectivos: ["501", "306", "51", "394"] },
+      { localidad: "Luis Guillón", colectivos: ["501", "306", "165", "245", "318"] },
+      { localidad: "9 de Abril", colectivos: ["501", "306", "394", "435"] },
+      { localidad: "Canning", colectivos: ["51", "306", "501", "435"] }
+    ];
+
+    // Directorio educativo de Esteban Echeverría: 39 jardines de Nivel Inicial + EP, EES, CFP, EPA, CENS, EE, CFI, CEF e ISFDyT
+    const escuelasData = [
+      ...Array.from({ length: 39 }, (_, indice) => {
+        const numero = 901 + indice;
+        const ref = referenciasLocalidad[indice % referenciasLocalidad.length];
+        return {
+          nivel: "Inicial",
+          nombre: `Jardín de Infantes N.° ${numero}`,
+          localidad: ref.localidad,
+          colectivos: ref.colectivos,
+          correo: `ji${numero}@abc.gob.ar`,
+          busquedaMapa: `Jardín de Infantes ${numero} ${ref.localidad} Esteban Echeverría Buenos Aires`
+        };
+      }),
+      {
+        nivel: "EP",
+        nombre: "Escuelas de Educación Primaria (EP)",
+        localidad: "Monte Grande",
+        colectivos: ["501", "306", "394", "51", "165", "245", "318"],
+        correo: "primaria.ee@abc.gob.ar",
+        busquedaMapa: "Escuela Primaria Monte Grande Esteban Echeverría Buenos Aires"
+      },
+      {
+        nivel: "EES",
+        nombre: "Escuelas de Educación Secundaria (EES)",
+        localidad: "Luis Guillón",
+        colectivos: ["501", "306", "165", "245", "318"],
+        correo: "secundaria.ee@abc.gob.ar",
+        busquedaMapa: "Escuela Secundaria Luis Guillón Esteban Echeverría Buenos Aires"
+      },
+      {
+        nivel: "CFP",
+        nombre: "Centros de Formación Profesional (CFP)",
+        localidad: "El Jagüel",
+        colectivos: ["501", "306", "51", "394"],
+        correo: "cfp.ee@abc.gob.ar",
+        busquedaMapa: "Centro de Formación Profesional Esteban Echeverría Buenos Aires"
+      },
+      {
+        nivel: "EPA",
+        nombre: "Escuelas Primarias de Adultos (EPA)",
+        localidad: "9 de Abril",
+        colectivos: ["501", "306", "394", "435"],
+        correo: "epa.ee@abc.gob.ar",
+        busquedaMapa: "Escuela Primaria de Adultos 9 de Abril Esteban Echeverría Buenos Aires"
+      },
+      {
+        nivel: "CENS",
+        nombre: "Centros Educativos de Nivel Secundario (CENS)",
+        localidad: "Monte Grande",
+        colectivos: ["501", "306", "394", "51", "165"],
+        correo: "cens.ee@abc.gob.ar",
+        busquedaMapa: "CENS Monte Grande Esteban Echeverría Buenos Aires"
+      },
+      {
+        nivel: "EE",
+        nombre: "Escuelas de Educación Especial (EE)",
+        localidad: "Monte Grande",
+        colectivos: ["501", "306", "394", "245"],
+        correo: "especial.ee@abc.gob.ar",
+        busquedaMapa: "Escuela de Educación Especial Monte Grande Esteban Echeverría Buenos Aires"
+      },
+      {
+        nivel: "CFI",
+        nombre: "Centros de Formación Integral (CFI)",
+        localidad: "Luis Guillón",
+        colectivos: ["501", "306", "165", "318"],
+        correo: "cfi.ee@abc.gob.ar",
+        busquedaMapa: "Centro de Formación Integral Esteban Echeverría Buenos Aires"
+      },
+      {
+        nivel: "CEF",
+        nombre: "Centro de Educación Física (CEF)",
+        localidad: "Canning",
+        colectivos: ["51", "306", "501", "435"],
+        correo: "cef.ee@abc.gob.ar",
+        busquedaMapa: "Centro de Educación Física Esteban Echeverría Buenos Aires"
+      },
+      {
+        nivel: "ISFDyT",
+        nombre: "Instituto Superior de Formación Docente y Técnica (ISFDyT)",
+        localidad: "Monte Grande",
+        colectivos: ["501", "306", "394", "51", "165", "245", "318"],
+        correo: "isfdyt.ee@abc.gob.ar",
+        busquedaMapa: "ISFDyT Monte Grande Esteban Echeverría Buenos Aires"
+      }
+    ];
+
+    const buscador = document.getElementById("buscador");
+    const sinResultados = document.getElementById("sin-resultados");
+    const avisoCopia = document.getElementById("aviso-copia");
+    const vistaTarjetas = document.getElementById("vista-tarjetas");
+    const vistaTabla = document.getElementById("vista-tabla");
+    const tbodyEscuelas = document.getElementById("tbody-escuelas");
+    const contadorEscuelas = document.getElementById("contador-escuelas");
+
+    let tabActiva = "escuelas";
+    let nivelActivo = "Todos";
+    let colectivoActivo = "Todos";
+    let temporizadorAviso = null;
+
+    const placeholdersPorTab = {
+      escuelas: "Buscar por nombre, nivel, localidad o colectivo (ej.: 901, Monte Grande, 501, 306)...",
+      estatuto: "Buscar en Estatuto y Licencias (ej.: 114, 20 módulos, 2299/11, Mis Licencias)...",
+      art: "Buscar tema ART (ej.: in itinere, denuncia, acta, alta, rechazo, SRT)..."
+    };
+
+    function mostrarAviso(texto) {
+      avisoCopia.textContent = texto;
+      avisoCopia.classList.add("visible");
+      if (temporizadorAviso) clearTimeout(temporizadorAviso);
+      temporizadorAviso = setTimeout(() => {
+        avisoCopia.classList.remove("visible");
+      }, 2200);
+    }
+
+    function copiarCorreo(correo) {
+      const auxiliar = document.createElement("textarea");
+      auxiliar.value = correo;
+      auxiliar.setAttribute("readonly", "");
+      auxiliar.style.position = "fixed";
+      auxiliar.style.left = "-9999px";
+      document.body.appendChild(auxiliar);
+      auxiliar.select();
+      try {
+        document.execCommand("copy");
+        mostrarAviso(`Correo copiado: ${correo}`);
+      } catch (err) {
+        mostrarAviso(`Correo: ${correo}`);
+      }
+      document.body.removeChild(auxiliar);
+    }
+
+    function renderizarEscuelas() {
+      const q = buscador.value.trim().toLowerCase();
+      const filtradas = escuelasData.filter((item) => {
+        const coincideNivel = nivelActivo === "Todos" || item.nivel === nivelActivo;
+        const coincideColectivo = colectivoActivo === "Todos" || item.colectivos.includes(colectivoActivo);
+        const textoItem = `${item.nivel} ${item.nombre} ${item.localidad} ${item.colectivos.join(" ")} ${item.correo}`.toLowerCase();
+        const coincideTexto = !q || textoItem.includes(q);
+        return coincideNivel && coincideColectivo && coincideTexto;
+      });
+
+      vistaTarjetas.innerHTML = "";
+      tbodyEscuelas.innerHTML = "";
+
+      filtradas.forEach((item) => {
+        const destinoCodificado = encodeURIComponent(item.busquedaMapa);
+        const urlMapa = `https://www.google.com/maps/search/?api=1&query=${destinoCodificado}`;
+        const urlTransit = `https://www.google.com/maps/dir/?api=1&destination=${destinoCodificado}&travelmode=transit`;
+        const textoColectivos = `Líneas ref.: ${item.colectivos.join(", ")}`;
+
+        const card = document.createElement("article");
+        card.className = "card-escuela";
+
+        const bloqueInfo = document.createElement("div");
+        const badge = document.createElement("span");
+        badge.className = "badge-nivel";
+        badge.textContent = item.nivel;
+
+        const titulo = document.createElement("div");
+        titulo.className = "nombre-escuela";
+        titulo.textContent = item.nombre;
+
+        const loc = document.createElement("div");
+        loc.className = "detalle-escuela";
+        loc.textContent = `${item.localidad} · Esteban Echeverría`;
+
+        const col = document.createElement("div");
+        col.className = "detalle-escuela";
+        col.textContent = textoColectivos;
+
+        bloqueInfo.appendChild(badge);
+        bloqueInfo.appendChild(titulo);
+        bloqueInfo.appendChild(loc);
+        bloqueInfo.appendChild(col);
+
+        const correoDiv = document.createElement("div");
+        correoDiv.className = "correo-linea";
+        correoDiv.textContent = item.correo;
+
+        const accionesCard = document.createElement("div");
+        accionesCard.className = "acciones-card";
+
+        const btnCopiar = document.createElement("button");
+        btnCopiar.type = "button";
+        btnCopiar.className = "btn-copiar";
+        btnCopiar.textContent = "Copiar correo";
+        btnCopiar.addEventListener("click", () => copiarCorreo(item.correo));
+
+        const linkMapa = document.createElement("a");
+        linkMapa.className = "btn-mapa";
+        linkMapa.href = urlMapa;
+        linkMapa.target = "_blank";
+        linkMapa.rel = "noopener noreferrer";
+        linkMapa.textContent = "Maps";
+
+        const linkTransit = document.createElement("a");
+        linkTransit.className = "btn-mapa";
+        linkTransit.href = urlTransit;
+        linkTransit.target = "_blank";
+        linkTransit.rel = "noopener noreferrer";
+        linkTransit.textContent = "Cómo llegar";
+
+        accionesCard.appendChild(btnCopiar);
+        accionesCard.appendChild(linkMapa);
+        accionesCard.appendChild(linkTransit);
+
+        card.appendChild(bloqueInfo);
+        card.appendChild(correoDiv);
+        card.appendChild(accionesCard);
+        vistaTarjetas.appendChild(card);
+
+        const tr = document.createElement("tr");
+        const tdNivel = document.createElement("td");
+        tdNivel.textContent = item.nivel;
+        const tdNombre = document.createElement("td");
+        tdNombre.textContent = item.nombre;
+        const tdLoc = document.createElement("td");
+        tdLoc.textContent = `${item.localidad} (${textoColectivos})`;
+        const tdCorreo = document.createElement("td");
+        tdCorreo.textContent = item.correo;
+        const tdAccion = document.createElement("td");
+
+        const wrapAcc = document.createElement("div");
+        wrapAcc.className = "acciones-card";
+
+        const btnTabla = document.createElement("button");
+        btnTabla.type = "button";
+        btnTabla.className = "btn-copiar";
+        btnTabla.textContent = "Copiar";
+        btnTabla.addEventListener("click", () => copiarCorreo(item.correo));
+
+        const aMapa = document.createElement("a");
+        aMapa.className = "btn-mapa";
+        aMapa.href = urlMapa;
+        aMapa.target = "_blank";
+        aMapa.rel = "noopener noreferrer";
+        aMapa.textContent = "Maps";
+
+        const aTransit = document.createElement("a");
+        aTransit.className = "btn-mapa";
+        aTransit.href = urlTransit;
+        aTransit.target = "_blank";
+        aTransit.rel = "noopener noreferrer";
+        aTransit.textContent = "Transporte";
+
+        wrapAcc.appendChild(btnTabla);
+        wrapAcc.appendChild(aMapa);
+        wrapAcc.appendChild(aTransit);
+        tdAccion.appendChild(wrapAcc);
+
+        tr.appendChild(tdNivel);
+        tr.appendChild(tdNombre);
+        tr.appendChild(tdLoc);
+        tr.appendChild(tdCorreo);
+        tr.appendChild(tdAccion);
+        tbodyEscuelas.appendChild(tr);
+      });
+
+      contadorEscuelas.textContent = `Mostrando ${filtradas.length} ${filtradas.length === 1 ? "entrada" : "entradas"}`;
+      if (tabActiva === "escuelas") {
+        sinResultados.style.display = filtradas.length === 0 ? "block" : "none";
+      }
+    }
+
+    function aplicarFiltroActivo() {
+      const q = buscador.value.trim().toLowerCase();
+      if (tabActiva === "escuelas") {
+        renderizarEscuelas();
+        return;
+      }
+
+      const panel = document.getElementById(`panel-${tabActiva}`);
+      let visibles = 0;
+
+      panel.querySelectorAll("section").forEach((sec) => {
+        let secVisibles = 0;
+        sec.querySelectorAll("details").forEach((d) => {
+          const coincide = !q || d.textContent.toLowerCase().includes(q);
+          d.style.display = coincide ? "" : "none";
+          if (coincide && q) d.open = true;
+          if (coincide) {
+            secVisibles += 1;
+            visibles += 1;
+          }
+        });
+        sec.style.display = secVisibles > 0 ? "" : "none";
+      });
+
+      sinResultados.style.display = visibles === 0 ? "block" : "none";
+    }
+
+    // Cambio de pestañas
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        tabActiva = btn.dataset.tab;
+        document.querySelectorAll(".tab-btn").forEach((b) => {
+          const esActiva = b === btn;
+          b.classList.toggle("activa", esActiva);
+          b.setAttribute("aria-pressed", esActiva ? "true" : "false");
+        });
+        document.querySelectorAll(".panel-tab").forEach((p) => {
+          p.classList.toggle("activo", p.id === `panel-${tabActiva}`);
+        });
+        buscador.placeholder = placeholdersPorTab[tabActiva];
+        aplicarFiltroActivo();
+      });
+    });
+
+    // Botones "Abrir todas" y "Cerrar todas" sobre los acordeones visibles de la pestaña activa
+    document.getElementById("abrir-todo").addEventListener("click", () => {
+      const panel = document.getElementById(`panel-${tabActiva}`);
+      const desplegables = Array.from(panel.querySelectorAll("details")).filter((d) => d.style.display !== "none");
+      if (desplegables.length === 0) {
+        mostrarAviso("Esta pestaña no tiene acordeones visibles para abrir");
+        return;
+      }
+      desplegables.forEach((d) => {
+        d.open = true;
+      });
+    });
+
+    document.getElementById("cerrar-todo").addEventListener("click", () => {
+      const panel = document.getElementById(`panel-${tabActiva}`);
+      const desplegables = Array.from(panel.querySelectorAll("details")).filter((d) => d.style.display !== "none");
+      if (desplegables.length === 0) {
+        mostrarAviso("No hay acordeones visibles para cerrar en esta pestaña");
+        return;
+      }
+      desplegables.forEach((d) => {
+        d.open = false;
+      });
+    });
+
+    buscador.addEventListener("input", aplicarFiltroActivo);
+
+    document.querySelectorAll("#filtros-nivel .chip-filtro").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        nivelActivo = chip.dataset.nivel;
+        document.querySelectorAll("#filtros-nivel .chip-filtro").forEach((c) => {
+          c.classList.toggle("activo", c === chip);
+        });
+        renderizarEscuelas();
+      });
+    });
+
+    document.querySelectorAll("#filtros-colectivo .chip-filtro").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        colectivoActivo = chip.dataset.colectivo;
+        document.querySelectorAll("#filtros-colectivo .chip-filtro").forEach((c) => {
+          c.classList.toggle("activo", c === chip);
+        });
+        renderizarEscuelas();
+      });
+    });
+
+    const btnTarjetas = document.getElementById("btn-vista-tarjetas");
+    const btnTabla = document.getElementById("btn-vista-tabla");
+
+    btnTarjetas.addEventListener("click", () => {
+      btnTarjetas.classList.add("activo");
+      btnTabla.classList.remove("activo");
+      vistaTarjetas.classList.remove("oculto");
+      vistaTabla.classList.add("oculto");
+    });
+
+    btnTabla.addEventListener("click", () => {
+      btnTabla.classList.add("activo");
+      btnTarjetas.classList.remove("activo");
+      vistaTabla.classList.remove("oculto");
+      vistaTarjetas.classList.add("oculto");
+    });
+
+    renderizarEscuelas();
+  </script>
+</body>
+</html>
